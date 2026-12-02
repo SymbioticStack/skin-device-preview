@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F8F3EA">
+<title>SKIN DEVICE — Косметология и обучение · прототип 1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="hdr" id="top">
+  <div class="hdr-in">
+    <a class="brand" href="#kosmetologiya" aria-label="SKIN DEVICE — к началу">SKIN<span>DEVICE</span></a>
+    <nav class="hdr-nav" aria-label="Основная навигация">
+      <a class="nl" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/">Главная</a>
+      <a class="nl" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog">Каталог</a>
+      <span class="seg" role="group" aria-label="Раздел">
+        <a class="seg-b" data-ch="kosmetologiya" href="#kosmetologiya">Косметология</a>
+        <a class="seg-b" data-ch="obuchenie" href="#obuchenie">Обучение</a>
+      </span>
+      <a class="nl" href="#kontakty">Контакты</a>
+    </nav>
+    <a class="btn btn-green hdr-cta" href="#zapis" data-cta>Записаться</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu-in" aria-label="Меню">
+    <a href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/">Главная <i>↗</i></a>
+    <a href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog">Каталог оборудования <i>↗</i></a>
+    <a href="#kosmetologiya">Косметология <i>→</i></a>
+    <a class="sub" href="#uslugi">Услуги</a>
+    <a class="sub" href="#ceny">Цены</a>
+    <a class="sub" href="#zapis">Запись</a>
+    <a href="#obuchenie">Обучение <i>→</i></a>
+    <a class="sub" href="#napravleniya">Направления</a>
+    <a class="sub" href="#zayavka">Заявка на обучение</a>
+    <a href="#kontakty">Контакты <i>→</i></a>
+    <a class="btn btn-green menu-cta" href="#zapis">Записаться на процедуру</a>
+  </nav>
+</div>
+
+<main id="main">
+<!-- ============ CHAPTER 1 — COSMETOLOGY ============ -->
+<div class="ch-cosm" id="kosmetologiya" data-chapter="kosmetologiya">
+
+  <section class="s s-ivory hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy rv">
+        <p class="eyebrow"><span class="num">01</span> Косметология SKIN DEVICE</p>
+        <h1 id="h-hero" class="display">Аппаратная косметология <em>на&nbsp;профессиональном</em> оборудовании</h1>
+        <p class="lead">Процедуры для лица и тела. Кто проводит процедуры, адрес кабинета и график работы <span class="pend">уточняются</span>.</p>
+        <div class="actions">
+          <a class="btn btn-green" href="#zapis">Записаться <i>→</i></a>
+          <a class="btn btn-line" href="#ceny">Цены по зонам <i>↓</i></a>
+        </div>
+        <ul class="hero-tags" aria-label="Направления">
+          <li><a href="#svc-rf">RF-лифтинг</a></li>
+          <li><a href="#svc-laser">Лазерная эпиляция</a></li>
+          <li><a href="#svc-tattoo">Тату / татуаж</a></li>
+          <li><a href="#svc-carbon">Карбоновый пилинг</a></li>
+        </ul>
+      </div>
+      <figure class="hero-art rv" aria-label="Иллюстрация: оборудование из каталога">
+        <div class="arch">
+          <div class="arch-sun" data-par="-0.06"></div>
+          <img data-par="0.05" src="https://static.tildacdn.com/tild3932-3239-4038-a334-316365346535/Frame_1.png" alt="Аппарат Morpheus mini из каталога SKIN DEVICE" width="560" height="560" loading="eager" decoding="async">
+        </div>
+        <figcaption>Каталог · Morpheus mini</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s s-sand" id="uslugi" aria-labelledby="h-svc">
+    <div class="wrap split">
+      <div class="split-head">
+        <div class="sticky-head">
+          <p class="eyebrow"><span class="num">02</span> Услуги</p>
+          <h2 id="h-svc" class="display">Направления процедур</h2>
+          <p class="muted">Нажмите на карточку — откроется прайс по этой услуге.</p>
+          <div class="strip-ctrl" aria-hidden="false">
+            <button class="rb" type="button" data-strip="svc" data-dir="-1" aria-label="Предыдущая услуга">←</button>
+            <button class="rb" type="button" data-strip="svc" data-dir="1" aria-label="Следующая услуга">→</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <ol class="svc-list strip" id="strip-svc">
+          <li class="rv"><a class="card svc" id="svc-rf" href="#price-rf" data-open="price-rf">
+            <span class="card-n">01</span><span class="svc-t">Микроигольчатый RF-лифтинг</span>
+            <span class="svc-d">Зоны и стоимость — по прайсу после подтверждения.</span>
+            <span class="go">Цены и зоны <i>→</i></span></a></li>
+          <li class="rv"><a class="card svc" id="svc-laser" href="#price-laser" data-open="price-laser">
+            <span class="card-n">02</span><span class="svc-t">Лазерная эпиляция</span>
+            <span class="svc-d">Зоны эпиляции и пакеты — уточняются.</span>
+            <span class="go">Цены и зоны <i>→</i></span></a></li>
+          <li class="rv"><a class="card svc" id="svc-tattoo" href="#price-tattoo" data-open="price-tattoo">
+            <span class="card-n">03</span><span class="svc-t">Удаление тату и татуажа</span>
+            <span class="svc-d">Условия и стоимость — по размеру и зоне, уточняются.</span>
+            <span class="go">Цены и зоны <i>→</i></span></a></li>
+          <li class="rv"><a class="card svc" id="svc-carbon" href="#price-carbon" data-open="price-carbon">
+            <span class="card-n">04</span><span class="svc-t">Карбоновый пилинг</span>
+            <span class="svc-d">Условия и стоимость уточняются.</span>
+            <span class="go">Цены и зоны <i>→</i></span></a></li>
+        </ol>
+        <div class="pending-row rv">
+          <span class="muted small">Ждут подтверждения:</span>
+          <span class="tag">CO2-процедуры</span><span class="tag">Фототерапия</span><span class="tag">Уходовые процедуры</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s-ivory" id="ceny" aria-labelledby="h-price">
+    <div class="wrap narrow">
+      <p class="eyebrow rv"><span class="num">03</span> Прайс</p>
+      <h2 id="h-price" class="display rv">Цены по процедурам и зонам</h2>
+      <p class="muted rv">Суммы появятся после того, как прайс подтвердит заказчица. Структура: услуга → зона или пакет → цена → период действия.</p>
+      <div class="acc rv" id="price-acc">
+        <details id="price-rf" open><summary><span>Микроигольчатый RF-лифтинг</span><b class="chev" aria-hidden="true"></b></summary>
+          <ul class="prices"><li><span>Лицо</span><em>цена уточняется</em></li><li><span>Шея</span><em>цена уточняется</em></li><li><span>Декольте</span><em>цена уточняется</em></li><li><span>Тело</span><em>цена уточняется</em></li></ul></details>
+        <details id="price-laser"><summary><span>Лазерная эпиляция</span><b class="chev" aria-hidden="true"></b></summary>
+          <ul class="prices"><li><span>Зоны эпиляции</span><em>цена уточняется</em></li><li><span>Пакеты</span><em>цена уточняется</em></li></ul></details>
+        <details id="price-tattoo"><summary><span>Удаление тату / татуажа</span><b class="chev" aria-hidden="true"></b></summary>
+          <ul class="prices"><li><span>По размеру и зоне</span><em>цена уточняется</em></li></ul></details>
+        <details id="price-carbon"><summary><span>Карбоновый пилинг</span><b class="chev" aria-hidden="true"></b></summary>
+          <ul class="prices"><li><span>Лицо</span><em>цена уточняется</em></li></ul></details>
+      </div>
+      <div class="actions rv"><a class="btn btn-line" href="#zapis">Записаться на консультацию <i>→</i></a></div>
+    </div>
+  </section>
+
+  <section class="s s-dark" id="specialist" aria-labelledby="h-spec">
+    <div class="wrap spec">
+      <div class="spec-photo rv" role="img" aria-label="Место для фото специалиста">
+        <span>Фото специалиста<br>после согласования</span>
+      </div>
+      <div class="rv">
+        <p class="eyebrow on-dark"><span class="num">04</span> Специалист</p>
+        <h2 id="h-spec" class="display">Кто проводит процедуры</h2>
+        <p class="on-dark-muted">Имя, квалификация и документы публикуются только после подтверждения.</p>
+        <dl class="spec-dl">
+          <div><dt>Специалист</dt><dd><span class="pend dark">уточняется</span></dd></div>
+          <div><dt>Квалификация</dt><dd><span class="pend dark">уточняется</span></dd></div>
+          <div><dt>Документы</dt><dd><span class="pend dark">уточняются</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s-ivory" id="galereya" aria-labelledby="h-gal">
+    <div class="wrap">
+      <div class="row-head">
+        <div><p class="eyebrow rv"><span class="num">05</span> Кабинет</p>
+        <h2 id="h-gal" class="display rv">Атмосфера и оборудование</h2></div>
+        <a class="btn btn-line rv" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog">Весь каталог <i>↗</i></a>
+      </div>
+      <ul class="gal strip" id="strip-gal">
+        <li class="ph ph-1 rv"><span>Фото кабинета<br><small>после подтверждения прав</small></span></li>
+        <li class="ph ph-2 rv"><span>Процесс процедуры<br><small>без фото пациентов</small></span></li>
+        <li class="gal-dev rv"><a href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog"><img src="https://static.tildacdn.com/tild3064-3131-4034-a461-653232623965/Frame_118.png" alt="OZERO KHANKA PIONEER 800W" loading="lazy" width="400" height="400"><span>Каталог · OZERO KHANKA <i>↗</i></span></a></li>
+        <li class="gal-dev rv"><a href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog"><img src="https://static.tildacdn.com/tild3461-6566-4733-b663-373364613265/Frame_148.png" alt="KLSI Q-Switch Nd:YAG Zeus Pro" loading="lazy" width="400" height="400"><span>Каталог · KLSI Zeus Pro <i>↗</i></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s s-sand" id="faq-kosmetologiya" aria-labelledby="h-faq1">
+    <div class="wrap narrow">
+      <p class="eyebrow rv"><span class="num">06</span> Вопросы</p>
+      <h2 id="h-faq1" class="display rv">Частые вопросы</h2>
+      <div class="acc rv">
+        <details><summary><span>Как записаться на процедуру?</span><b class="chev"></b></summary><p>Через форму записи ниже. В прототипе заявка никуда не отправляется — порядок записи и контакты администратора уточняются.</p></details>
+        <details><summary><span>Сколько стоит процедура?</span><b class="chev"></b></summary><p>Цены по зонам и пакетам публикуются только после того, как заказчица подтвердит актуальный прайс.</p></details>
+        <details><summary><span>Есть ли противопоказания?</span><b class="chev"></b></summary><p>Зависит от процедуры. Подтверждённые формулировки готовятся вместе со специалистом и будут добавлены для каждой услуги.</p></details>
+        <details><summary><span>Где проходят процедуры?</span><b class="chev"></b></summary><p>Адрес и график работы уточняются: на старом сайте и в соцсетях встречаются разные данные.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s-dark" id="zapis" aria-labelledby="h-book">
+    <div class="wrap form-grid">
+      <div class="rv">
+        <p class="eyebrow on-dark"><span class="num">07</span> Запись</p>
+        <h2 id="h-book" class="display">Записаться на процедуру</h2>
+        <p class="on-dark-muted">Оставьте имя и телефон — администратор свяжется, чтобы подобрать время. Контакты администратора <span class="pend dark">уточняются</span>.</p>
+      </div>
+      <form class="form rv" data-form="cosm" novalidate>
+        <label class="f"><span>Имя</span><input name="name" autocomplete="name" required></label>
+        <label class="f"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7"></label>
+        <label class="f"><span>Процедура</span>
+          <select name="service"><option>Не знаю, нужна консультация</option><option>Микроигольчатый RF-лифтинг</option><option>Лазерная эпиляция</option><option>Удаление тату и татуажа</option><option>Карбоновый пилинг</option></select></label>
+        <label class="f"><span>Комментарий <small>(необязательно)</small></span><textarea name="comment" rows="2"></textarea></label>
+        <label class="chk"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных — <em>текст согласия уточняется</em></span></label>
+        <p class="f-err" role="alert" hidden></p>
+        <button class="btn btn-green btn-wide" type="submit">Отправить заявку</button>
+        <p class="f-done" role="status" hidden>Заявка не отправлена: это прототип. Здесь появится подтверждение после подключения формы.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CHAPTER 2 — EDUCATION ============ -->
+<div class="ch-edu" id="obuchenie" data-chapter="obuchenie">
+  <div class="iris" aria-hidden="true"><div class="iris-stick">
+    <div class="iris-base"></div><div class="fl fl-a"></div><div class="fl fl-b"></div><div class="fl fl-c"></div><div class="fl fl-d"></div><div class="iris-veil"></div><div class="iris-sheen"></div><div class="iris-grain"></div>
+  </div></div>
+
+  <section class="e-s e-hero" aria-labelledby="h-edu">
+    <div class="wrap">
+      <div class="glass glass-hero rv">
+        <p class="eyebrow e"><span class="num">01</span> Обучение SKIN DEVICE</p>
+        <h2 id="h-edu" class="display xl">Обучение работе на&nbsp;косметологическом <em>оборудовании</em></h2>
+        <p class="lead">Шесть направлений, теория и практика. Программы, сроки и документы по окончании <span class="pend">уточняются</span>.</p>
+        <div class="actions">
+          <a class="btn btn-green" href="#zayavka">Оставить заявку <i>→</i></a>
+          <a class="btn btn-line e" href="#napravleniya">Направления <i>↓</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="e-s" id="napravleniya" aria-labelledby="h-dir">
+    <div class="wrap">
+      <div class="e-head rv"><p class="eyebrow e"><span class="num">02</span> Направления</p>
+      <h2 id="h-dir" class="display">Чему можно научиться</h2>
+      <p class="e-sub">Выберите направление — оно подставится в заявку.</p></div>
+      <ul class="dirs">
+        <li class="rv"><button class="card dir" type="button" data-dir="Лазерная эпиляция"><span class="card-n">01</span><span class="dir-t">Лазерная эпиляция</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+        <li class="rv"><button class="card dir" type="button" data-dir="Удаление тату и перманента"><span class="card-n">02</span><span class="dir-t">Удаление тату и перманента</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+        <li class="rv"><button class="card dir" type="button" data-dir="SMAS / HIFU"><span class="card-n">03</span><span class="dir-t">SMAS / HIFU</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+        <li class="rv"><button class="card dir" type="button" data-dir="Фракционный лазер"><span class="card-n">04</span><span class="dir-t">Фракционный лазер</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+        <li class="rv"><button class="card dir" type="button" data-dir="RF + LPG"><span class="card-n">05</span><span class="dir-t">RF + LPG</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+        <li class="rv"><button class="card dir" type="button" data-dir="Криолиполиз и коррекция тела"><span class="card-n">06</span><span class="dir-t">Криолиполиз и коррекция тела</span><span class="dir-d">Программа и длительность уточняются</span><span class="go">Запросить программу <i>→</i></span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="e-s" id="format" aria-labelledby="h-fmt">
+    <div class="wrap">
+      <div class="glass rv">
+        <p class="eyebrow e"><span class="num">03</span> Формат</p>
+        <h2 id="h-fmt" class="display">Как проходит обучение</h2>
+        <div class="fmt">
+          <div><h3>Офлайн</h3><p>Очные занятия. Город, площадка и расписание уточняются.</p></div>
+          <div><h3>Онлайн</h3><p>Дистанционный формат. Платформа и объём программы уточняются.</p></div>
+          <div><h3>Теория</h3><p>Принципы работы оборудования и протоколы — программа согласуется.</p></div>
+          <div><h3>Практика</h3><p>Работа на аппарате; участие моделей и поддержка после курса уточняются.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="e-s" id="prepodavatel" aria-labelledby="h-teach">
+    <div class="wrap two">
+      <div class="glass rv" id="sertifikat">
+        <p class="eyebrow e"><span class="num">04</span> Документ</p>
+        <h2 class="display sm">Документ по окончании</h2>
+        <p>Вид документа и точная формулировка уточняются у заказчицы и подтверждаются документами.</p>
+        <div class="cert" aria-hidden="true"><span>Образец документа<br><small>после подтверждения</small></span></div>
+      </div>
+      <div class="glass rv">
+        <p class="eyebrow e"><span class="num">05</span> Преподаватель</p>
+        <h2 id="h-teach" class="display sm">Кто преподаёт</h2>
+        <div class="teach"><div class="teach-ph" aria-hidden="true">Фото</div>
+          <div><p><strong>Имя и роль уточняются</strong></p><p class="e-sub">Квалификация и документы — только после проверки.</p></div></div>
+        <a class="btn btn-line e" href="https://rutube.ru/video/4dba800e19eec62bb2903e9f8aa1928d/" target="_blank" rel="noopener">Видео «Обучение» на RuTube <i>↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="e-s" id="faq-obuchenie" aria-labelledby="h-faq2">
+    <div class="wrap narrow">
+      <div class="glass rv">
+        <p class="eyebrow e"><span class="num">06</span> Вопросы</p>
+        <h2 id="h-faq2" class="display">Вопросы об обучении</h2>
+        <div class="acc e">
+          <details><summary><span>Нужно ли медицинское образование?</span><b class="chev"></b></summary><p>Зависит от процедуры, вида оборудования и правовых требований. Универсального ответа «не требуется» мы не даём; ответ по каждому направлению готовится отдельно.</p></details>
+          <details><summary><span>Какой документ выдаётся по окончании?</span><b class="chev"></b></summary><p>Вид документа и точная формулировка уточняются у заказчицы и подтверждаются документами.</p></details>
+          <details><summary><span>Сколько длится обучение и сколько стоит?</span><b class="chev"></b></summary><p>Длительность и стоимость каждого направления уточняются.</p></details>
+          <details><summary><span>Можно ли учиться на своём оборудовании?</span><b class="chev"></b></summary><p>Связь программ с оборудованием из каталога обсуждается при подборе — условия уточняются.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="e-s e-last" id="zayavka" aria-labelledby="h-req">
+    <div class="wrap form-grid">
+      <div class="glass rv">
+        <p class="eyebrow e"><span class="num">07</span> Заявка</p>
+        <h2 id="h-req" class="display">Запросить программу обучения</h2>
+        <p>Расскажите, какое направление интересует, — пришлём программу, когда она будет подтверждена.</p>
+      </div>
+      <form class="form solid rv" data-form="edu" novalidate>
+        <label class="f"><span>Имя</span><input name="name" autocomplete="name" required></label>
+        <label class="f"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7"></label>
+        <label class="f"><span>Направление</span>
+          <select name="direction" id="dir-select"><option>Пока не выбрал(а)</option><option>Лазерная эпиляция</option><option>Удаление тату и перманента</option><option>SMAS / HIFU</option><option>Фракционный лазер</option><option>RF + LPG</option><option>Криолиполиз и коррекция тела</option></select></label>
+        <fieldset class="f radios"><legend>Формат</legend>
+          <label><input type="radio" name="fmt" value="Офлайн" checked><span>Офлайн</span></label>
+          <label><input type="radio" name="fmt" value="Онлайн"><span>Онлайн</span></label>
+          <label><input type="radio" name="fmt" value="Не важно"><span>Не важно</span></label>
+        </fieldset>
+        <label class="chk"><input type="checkbox" name="consent" required><span>Согласие на обработку персональных данных — <em>текст согласия уточняется</em></span></label>
+        <p class="f-err" role="alert" hidden></p>
+        <button class="btn btn-green btn-wide" type="submit">Отправить заявку</button>
+        <p class="f-done" role="status" hidden>Заявка не отправлена: это прототип. Здесь появится подтверждение после подключения формы.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<section class="s s-ivory" id="kontakty" aria-labelledby="h-cont">
+  <div class="wrap narrow center">
+    <p class="eyebrow rv">Контакты</p>
+    <h2 id="h-cont" class="display rv">Адрес, телефон и график</h2>
+    <p class="muted rv">Контактные данные кабинета и учебного центра <span class="pend">уточняются</span> и будут опубликованы после подтверждения.</p>
+    <div class="actions center rv">
+      <a class="btn btn-green" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/">Основной сайт SKIN DEVICE <i>↗</i></a>
+      <a class="btn btn-line" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog">Каталог оборудования <i>↗</i></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><a class="brand light" href="#kosmetologiya">SKIN<span>DEVICE</span></a>
+    <p class="ftr-note">Прототип 1.1 · косметология и обучение. Не опубликовано, заявки не отправляются.</p></div>
+    <nav class="ftr-nav" aria-label="Нижнее меню">
+      <a href="#uslugi">Услуги</a><a href="#ceny">Цены</a><a href="#napravleniya">Обучение</a><a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="ftr-btns">
+      <a class="btn btn-green" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/#/katalog">Каталог <i>↗</i></a>
+      <a class="btn btn-green-line" href="https://symbioticstack.github.io/skin-device-preview/hero-3.4/">Главная <i>↗</i></a>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Быстрый переход">
+  <span class="seg" role="group" aria-label="Раздел">
+    <a class="seg-b" data-ch="kosmetologiya" href="#kosmetologiya">Косметология</a>
+    <a class="seg-b" data-ch="obuchenie" href="#obuchenie">Обучение</a>
+  </span>
+  <a class="btn btn-green dock-cta" href="#zapis" data-cta>Запись</a>
+</nav>
+
+<script src="app.js" defer></script>
+</body>
+</html>
