@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6f1e8">
+<title>SKIN DEVICE / Motion Studio — интерактивный прототип</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+:root {--cream:#f6f1e8;--ivory:#fbf9f4;--ink:#1d342d;--emerald:#1b5646;--muted:#6b756d;--gold:#ab967a;--hair:#d8d6ca;--header:68px;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:var(--header)}body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #347e66;outline-offset:4px}
+.topbar{height:var(--header);z-index:90;position:sticky;top:0;background:rgba(251,249,244,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(43,74,56,.12)}
+.topinner{max-width:1440px;height:100%;margin:auto;padding:0 clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logotype{font-weight:700;letter-spacing:.13em;font-size:12px;white-space:nowrap;line-height:1.15}.logotype small{display:block;color:#9eaa9f;font-size:8px;letter-spacing:.3em;margin-top:3px}
+.links{display:flex;gap:5px;border:1px solid #cfd7cc;border-radius:26px;padding:4px;background:rgba(255,255,255,.55)}
+.links a{font-size:12px;letter-spacing:.01em;padding:8px clamp(9px,1.8vw,22px);border-radius:20px;transition:background .2s,color .2s}
+body[data-scene=clinic] .links a[data-scene=clinic],body[data-scene=education] .links a[data-scene=education]{background:#205744;color:#fff}
+.meta{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#6b796e}
+.scene{display:none}body[data-scene=clinic] #scene-clinic,body[data-scene=education] #scene-education{display:block}
+.scene-intro{min-height:calc(76svh - var(--header));background:linear-gradient(180deg,var(--ivory),var(--cream));display:grid;place-items:center;text-align:center;padding:80px 25px 72px}
+.scene-intro .intro-inner{width:min(720px,100%)}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#547764}
+.scene-intro h1{font-size:clamp(35px,5.8vw,77px);line-height:1.08;letter-spacing:-.055em;font-weight:600;margin:24px 0 17px}
+.scene-intro p{max-width:560px;margin:0 auto 30px;color:#6a766d;line-height:1.74;font-size:14px}
+.pill{display:inline-flex;gap:9px;align-items:center;padding:11px 18px;font-size:12px;border-radius:40px;border:1px solid #cbd9ce;color:#2d5848;background:rgba(255,255,255,.36)}
+.pill i{font-style:normal;font-size:17px;line-height:1}
+.stage{height:500vh;position:relative;isolation:isolate}.sticky{height:calc(100svh - var(--header));position:sticky;top:var(--header);overflow:hidden;pointer-events:none;z-index:1;contain:paint}
+.stage-body{margin-top:calc(-100svh + var(--header));position:relative;z-index:3;pointer-events:none}.chapter{height:100vh;min-height:540px;display:flex;align-items:center;justify-content:center;padding:30px clamp(27px,11vw,160px);pointer-events:none}.chapter .copy{width:min(570px,100%);background:rgba(255,254,249,.79);border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 70px rgba(46,57,38,.036);padding:clamp(24px,5vw,53px);backdrop-filter:blur(9px);border-radius:5px;pointer-events:auto}
+.chapter h2{font-size:clamp(28px,4.2vw,53px);font-weight:600;letter-spacing:-.05em;line-height:1.1;margin:13px 0 14px}.chapter p{font-size:14px;color:#67766a;margin:0;line-height:1.75}.chapter .no{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#5d8a70;font-weight:700}.chapter:nth-child(odd) .copy{margin-left:auto}.chapter:nth-child(even) .copy{margin-right:auto}
+/* Fine botanical paper and embroidery */
+#scene-clinic .sticky{background:linear-gradient(180deg,#f9f5ed,#f4f0e7 65%,#f8f6ef)}
+.paper-grain{position:absolute;inset:0;z-index:0;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.embroideries{position:absolute;inset:0;z-index:1;overflow:hidden}
+.embroidery{position:absolute;top:-2%;height:104%;width:min(33vw,370px);min-width:145px;overflow:visible;filter:drop-shadow(0 2px 2px rgba(39,51,37,.11));}
+.embroidery.left{left:-37px}.embroidery.right{right:-37px;transform:scaleX(-1)}
+.mainvine,.sidestem,.curls,.capillary{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mainvine{stroke:url(#deepthread);stroke-width:5.5;stroke-dasharray:1}
+.mainvine.highlight{stroke:#b7c8a9;stroke-width:1.1;stroke-opacity:.55;filter:none}
+.sidestem{stroke:#37664a;stroke-width:2.6}.sidestem.highlight{stroke:#bfcead;stroke-width:.7;filter:none;opacity:.65}
+.curls{stroke:#3e7758;stroke-width:1.8}.capillary{stroke:#4e795b;stroke-width:1.5}
+.growpath{--draw:0}
+.leafgroup,.flowergroup,.dewdrop{opacity:0;transform-box:fill-box;transform-origin:center;will-change:opacity}
+.leaf-base{fill:url(#leafshade);stroke:#25523c;stroke-width:1.35}
+.leaf-dim{fill:#133e2d;opacity:.18}.leaf-vein{fill:none;stroke:#9bb99a;stroke-width:.8;stroke-linecap:round}.leaf-stitch{fill:none;stroke:#c5d0b1;stroke-width:.7;stroke-dasharray:1.2 3.2;opacity:.75}
+.petals{fill:url(#petal);stroke:#cac6b6;stroke-width:.58}.flower-center{fill:#d7ad65;stroke:#ac915d;stroke-width:.9}
+.top-canopy{position:absolute;top:0;left:0;width:100%;height:min(32vh,285px);z-index:2;overflow:visible;filter:drop-shadow(0 1px 2px rgba(33,46,24,.08))}.top-canopy svg{width:100%;height:100%;overflow:visible}
+.crown-path{fill:none;stroke:#356c4a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#fiber)}
+.end-mark{position:absolute;top:10%;left:50%;transform:translateX(-50%) translateY(10px);text-align:center;z-index:4;opacity:0;pointer-events:none;padding:17px 22px;background:radial-gradient(ellipse at center,rgba(248,246,236,.93) 0%,rgba(248,246,236,.78) 58%,transparent 100%);min-width:230px}
+.end-mark .symbol{font-family:Georgia,serif;font-size:34px;color:#2c654e;line-height:.7}.end-mark strong{font-size:clamp(20px,3vw,34px);line-height:1.3;letter-spacing:.19em;white-space:nowrap;font-weight:600}.end-mark small{display:block;font-size:9px;letter-spacing:.27em;text-transform:uppercase;color:#678474;margin-top:4px}
+.final-copy{max-width:560px;margin:0 auto;text-align:center;padding:180px 30px 60px}.final-copy h2{font-size:clamp(27px,4.2vw,50px);font-weight:500;line-height:1.2;letter-spacing:-.045em}.final-copy p{font-size:13px;color:#647469}
+/* Iris: layered silky luminous gradient; continuous interpolation */
+#scene-education .scene-intro{background:linear-gradient(180deg,#f8f7f1,#f4f0ea)}#scene-education .sticky{background:#e5e3d9}
+.iris-base,.iris-flood,.iris-veil,.iris-grain,.iris-sheen{position:absolute;inset:-22%;will-change:transform,opacity}
+.iris-base{inset:0;background:linear-gradient(130deg,#f0dec7 5%,#dce4da 40%,#dbd6e5 70%,#eedbc1 100%)}
+.iris-flood{filter:blur(65px);opacity:.86;mix-blend-mode:normal;transform:translate3d(0,0,0)}
+.iris-a{background:radial-gradient(ellipse 42% 52% at 24% 26%,#efb89b 0%,rgba(240,185,158,.67) 45%,transparent 85%)}
+.iris-b{background:radial-gradient(ellipse 43% 46% at 72% 45%,rgba(120,173,153,.87) 0%,rgba(130,190,170,.5) 49%,transparent 89%)}
+.iris-c{background:radial-gradient(ellipse 39% 56% at 43% 76%,rgba(178,150,207,.82) 0%,rgba(201,169,218,.56) 52%,transparent 90%)}
+.iris-d{background:radial-gradient(ellipse 40% 40% at 85% 12%,rgba(238,193,111,.77) 0%,rgba(247,217,161,.45) 55%,transparent 88%)}
+.iris-veil{background:conic-gradient(from 100deg at 50% 45%,transparent,rgba(255,255,255,.21) 32%,transparent 49%,rgba(247,219,185,.24) 72%,transparent);mix-blend-mode:soft-light;filter:blur(28px)}
+.iris-sheen{background:linear-gradient(125deg,transparent 35%,rgba(255,255,255,.20) 51%,transparent 68%);mix-blend-mode:screen;opacity:.42}
+.iris-grain{opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45' numOctaves='2' seed='12' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+#scene-education .chapter .copy{background:rgba(255,255,255,.69);backdrop-filter:blur(19px);border:1px solid rgba(255,255,255,.68)}#scene-education .chapter .no{color:#8e7358}
+#scene-education .final-copy h2{color:#223b34}
+.controls{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:99;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:9px;border:1px solid rgba(38,71,52,.20);border-radius:100px;padding:12px 14px;background:rgba(253,251,246,.95);backdrop-filter:blur(20px);box-shadow:0 8px 45px rgba(16,54,43,.13)}
+.controls label{white-space:nowrap;font-size:11px;font-weight:700;color:#4f6b5b}.controls input{flex:1;min-width:45px;accent-color:#316850;height:24px}.controls output{font-size:11px;font-variant-numeric:tabular-nums;color:#4f6b5b;width:33px;text-align:right}.controls button{border:1px solid #bdd0c0;background:#f8fbf6;color:#22583e;border-radius:50px;font-weight:700;font-size:11px;padding:7px 10px}
+.foot{padding:42px 30px 108px;text-align:center;border-top:1px solid #e6e2d7;background:#f9f8f3;color:#748076;font-size:12px}
+@media(max-width:850px){.meta{display:none}.embroidery{width:36vw;min-width:130px}.embroidery.left{left:-67px}.embroidery.right{right:-67px}.chapter{padding:20px 10vw}.end-mark strong{font-size:24px}}
+@media(max-width:600px){:root{--header:59px}.topinner{gap:7px;padding:0 10px}.logotype{font-size:10px;letter-spacing:.065em}.logotype small{font-size:7px}.links{padding:2px;gap:0}.links a{padding:7px 8px;font-size:10px}.scene-intro{min-height:58svh;padding:55px 20px}.scene-intro h1{font-size:clamp(32px,9vw,45px)}.scene-intro p{font-size:13px}.stage{height:465vh}.sticky{height:calc(100svh - var(--header))}.stage-body{margin-top:calc(-100svh + var(--header))}.chapter{min-height:0;height:93vh;padding:36px 15px}.chapter .copy{width:min(380px,100%);padding:27px 24px;background:rgba(253,251,245,.87)}.chapter h2{font-size:clamp(27px,7vw,38px)}.chapter p{font-size:13px}.embroidery{width:56vw;min-width:150px;opacity:.75}.embroidery.left{left:-22vw}.embroidery.right{right:-22vw;opacity:.70}.top-canopy{top:0;height:185px}.end-mark{top:12%;min-width:210px}.end-mark strong{font-size:19px}.end-mark .symbol{font-size:27px}.iris-flood{filter:blur(43px);opacity:.82}.iris-d{display:none}.controls{bottom:9px;padding:9px 10px;gap:5px}.controls label{font-size:10px}.controls button{padding:6px 8px}.final-copy{padding-top:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.iris-flood,.iris-veil,.iris-sheen{will-change:auto}}
+</style>
+</head>
+<body data-scene="clinic">
+<header class="topbar"><div class="topinner"><a class="logotype" href="?scene=clinic" aria-label="SKIN DEVICE — анимации">SKIN DEVICE<small>MOTION STUDY · V2</small></a><nav class="links" aria-label="Переключить прототип"><a data-scene="clinic" href="?scene=clinic">Косметология</a><a data-scene="education" href="?scene=education">Обучение</a></nav><span class="meta">Живой код · не Tilda</span></div></header>
+<section id="scene-clinic" class="scene">
+<div class="scene-intro"><div class="intro-inner"><div class="eyebrow">Clinical trust & care / concept 02</div><h1>Красота,<br>которая раскрывается<br>постепенно.</h1><p>Прокрути страницу: по краям поднимаются вышитые лозы. Листья и небольшие белые соцветия появляются вслед за ростом ветвей. В конце побеги соединяются над логотипом.</p><span class="pill"><i>↓</i> Прокрути вниз или используй шкалу</span></div></div>
+<div class="stage" id="clinic-stage"><div class="sticky"><div class="paper-grain"></div><div class="embroideries" id="floral-root" aria-hidden="true"></div><div class="top-canopy" id="crown-root" aria-hidden="true"></div><div class="end-mark" id="end-mark"><div class="symbol">✳</div><strong>SKIN DEVICE</strong><small>Профессиональная косметология</small></div></div>
+<div class="stage-body"><div class="chapter"><div class="copy"><div class="no">01 / Первое прикосновение</div><h2>Забота — в каждой детали.</h2><p>Это демонстрационные текстовые блоки для оценки движения. Реальный контент, фото и формы будут вставлены из утверждённых материалов сайта.</p></div></div><div class="chapter"><div class="copy"><div class="no">02 / Рост</div><h2>Деликатная эстетика.</h2><p>Побеги развиваются постепенно: новые ветви и цветы проявляются по ходу прокрутки, оставаясь на полях и не перекрывая содержание.</p></div></div><div class="chapter"><div class="copy"><div class="no">03 / Расцвет</div><h2>Лёгкость и глубина.</h2><p>Вышитая фактура, тёмно-зелёные листья и небольшие молочно-белые цветочки. Без резких переходов и отвлечения от полезного содержания.</p></div></div><div class="chapter"><div class="copy"><div class="no">04 / Завершение</div><h2>Растение обвивает рамку.</h2><p>Боковые ветви достигают верхней части композиции. К завершению прокрутки лоза переходит в горизонтальную дугу.</p></div></div><div class="chapter final-copy"><div><div class="eyebrow">05 / Финальная сцена</div><h2>Ветви сходятся у логотипа.</h2><p>Видно весь живой орнамент. Его интенсивность можно будет отрегулировать для реального макета.</p></div></div></div></div></section>
+<section id="scene-education" class="scene">
+<div class="scene-intro"><div class="intro-inner"><div class="eyebrow">Professional expertise / concept 02</div><h1>Знание,<br>которое меняет<br>перспективу.</h1><p>Второй рабочий прототип: благородный цветной свет мягко перетекает при прокрутке. Никаких примитивных трёх размытых кругов.</p><span class="pill"><i>↓</i> Прокрути вниз или используй шкалу</span></div></div>
+<div class="stage" id="education-stage"><div class="sticky" id="edu-art"><div class="iris-base"></div><div class="iris-flood iris-a"></div><div class="iris-flood iris-b"></div><div class="iris-flood iris-c"></div><div class="iris-flood iris-d"></div><div class="iris-veil"></div><div class="iris-sheen"></div><div class="iris-grain"></div></div><div class="stage-body"><div class="chapter"><div class="copy"><div class="no">01 / Интерес</div><h2>Мягкий свет. Ясные идеи.</h2><p>Тёплые шампань и персик открывают историю. Градиент меняется непрерывно вслед за скроллом.</p></div></div><div class="chapter"><div class="copy"><div class="no">02 / Погружение</div><h2>Технологии и практика.</h2><p>Коралловые оттенки переходят в приглушённый изумруд и перламутровую зелень.</p></div></div><div class="chapter"><div class="copy"><div class="no">03 / Открытие</div><h2>Новая профессиональная глубина.</h2><p>Нежный лавандовый свет смешивается с золотыми бликами, сохраняя читаемость основного текста.</p></div></div><div class="chapter"><div class="copy"><div class="no">04 / Применение</div><h2>Путь к мастерству.</h2><p>Текст остаётся на месте и доступен. Движется только световая атмосфера позади контента.</p></div></div><div class="chapter final-copy"><div><div class="eyebrow">05 / Итог</div><h2>Завершённая световая композиция.</h2><p>Это интерактивный CSS/JS, а не видео. Поведение можно перенести в Tilda после согласования.</p></div></div></div></div></section>
+<div class="controls" aria-label="Управление движением"><label for="scrub">Прокрутка</label><input id="scrub" type="range" min="0" max="100" value="0" step="1" aria-label="Процент анимации"><output id="percent" for="scrub">0%</output><button type="button" id="start">Начало</button><button type="button" id="final">Финал</button></div>
+<footer class="foot">SKIN DEVICE · два самостоятельных интерактивных прототипа · оригинальная SVG/CSS/JS-анимация, без сторонних библиотек и API</footer>
+<script>
+'use strict';
+(() => {
+const qp=new URLSearchParams(location.search);const scene=qp.get('scene')==='education'?'education':'clinic';document.body.dataset.scene=scene;
+const stage=document.getElementById(scene==='clinic'?'clinic-stage':'education-stage');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=x=>Math.min(1,Math.max(0,x));const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function seeded(seed){let n=seed;return()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296}};
+const rand=seeded(1811);
+function defs(){return `<defs><linearGradient id="deepthread" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173f2c"/><stop offset=".45" stop-color="#386b47"/><stop offset=".7" stop-color="#174831"/><stop offset="1" stop-color="#527c52"/></linearGradient><radialGradient id="leafshade" cx="25%" cy="20%" r="85%"><stop stop-color="#6c9470"/><stop offset=".38" stop-color="#3f774c"/><stop offset="1" stop-color="#1a4b34"/></radialGradient><radialGradient id="petal" cx="28%" cy="18%"><stop stop-color="#fffdfa"/><stop offset=".61" stop-color="#f3eee1"/><stop offset="1" stop-color="#d9d3c3"/></radialGradient><filter id="fiber" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence baseFrequency=".16" numOctaves="2" seed="6" type="fractalNoise" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".48"/></filter><filter id="petalsoft" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation=".20"/></filter><pattern id="stitches" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0 L0 4" stroke="#c6d3bc" stroke-width=".6" opacity=".68"/></pattern></defs>`}
+function path(d,type,from,to,extra=''){return `<path class="growpath ${type} ${extra}" data-from="${from.toFixed(3)}" data-to="${to.toFixed(3)}" d="${d}"/>`}
+function leaf(x,y,ang,scale,birth,idx){return `<g class="leafgroup growthnode" data-birth="${birth.toFixed(3)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${scale.toFixed(2)})"><g class="scalein"><path class="leaf-base" d="M0,0 C4,-18 16,-32 40,-29 C46,-12 27,8 0,0Z"/><path class="leaf-dim" d="M0,0 C4,-18 16,-32 40,-29 C20,-16 15,-7 0,0Z"/><path class="leaf-vein" d="M2,-1 Q20,-18 38,-28 M17,-16 L20,-24 M19,-15 L29,-16 M10,-7 L11,-17 M23,-18 L30,-23"/><path class="leaf-stitch" d="M4,-3 Q20,-17 36,-27"/><path fill="url(#stitches)" opacity=".28" d="M0,0 C4,-18 16,-32 40,-29 C46,-12 27,8 0,0Z"/></g></g>`}
+function flower(x,y,birth,scale,n){let out=`<g class="flowergroup growthnode" data-birth="${birth.toFixed(3)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale})"><g class="scalein">`;
+ const positions=[[0,0,1],[18,-17,.75],[-13,-11,.7],[27,9,.53],[-4,22,.58]];for(let i=0;i<positions.length;i++){let [xx,yy,s]=positions[i];out+=`<g transform="translate(${xx} ${yy}) scale(${s})">`;
+ for(let k=0;k<5;k++)out+=`<path class="petals" d="M0,-1 Q-6,-10 -4,-16 Q1,-22 5,-15 Q7,-9 0,-1Z" transform="rotate(${k*72})"/>`;
+ out+=`<circle class="flower-center" r="3.4"/><circle cx="-.7" cy="-1.0" r="1" fill="#fff1b7"/></g>`;}
+ out+=`<path d="M0 0 Q12 -10 18 -17 M0 0 Q-6 -12 -13 -11 M0 0 Q19 2 27 9 M0 0 Q-11 13 -4 22" stroke="#4c8456" stroke-width="1.2" fill="none"/></g></g>`;return out;}
+function curl(x,y,flip,birth){let d=`M ${x} ${y} q ${28*flip} -12 ${35*flip} -31 q ${8*flip} -23 ${-9*flip} -19 q ${-15*flip} 5 ${-5*flip} 18`;
+return path(d,'curls',birth,birth+.065)}
+function makeVine(side){let branchPaths=[],nodes=[],under=[];
+// Two intertwined natural stems climbing from bottom upward. Their curvature changes at each height.
+const roots=["M48 1040 C9 965 66 905 46 815 C25 738 85 675 49 586 C16 505 76 447 52 357 C21 282 81 205 54 126 C42 83 63 26 49 -20","M65 1040 C87 968 17 917 72 833 C108 754 29 685 83 601 C113 511 29 457 82 375 C115 293 29 224 87 134 C105 73 64 37 78 -24"];
+ roots.forEach((d,i)=>{under.push(path(d,'mainvine',.018+i*.043,.785+i*.052));under.push(path(d,'mainvine highlight',.045+i*.043,.79+i*.05));});
+ for(let i=0;i<16;i++){
+   const y=925-i*58.1;const x= i%2===0 ? 53+14*Math.sin(i*1.7):77-12*Math.cos(i*.8);
+   const facing=(i%3===0?-1:1);const length=58+rand()*60;const lift=30+rand()*47;const ex=x+facing*length;const ey=y-lift;
+   const d=`M${x.toFixed(1)} ${y.toFixed(1)} C${(x+facing*19).toFixed(1)} ${(y-14).toFixed(1)} ${(ex-facing*28).toFixed(1)} ${(ey+24).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+   const base=clamp(.15 + i*.043);
+   branchPaths.push(path(d,'sidestem',base,base+.09));
+   branchPaths.push(path(d,'sidestem highlight',base+.028,base+.095));
+   for(let j=0;j<3;j++){
+     let u=(j+1)/4,x1=x+(ex-x)*u+Math.sin(j)*10,y1=y+(ey-y)*u;
+     const angle=facing*(j%2?54:-37);
+     nodes.push(leaf(x1,y1,angle,.51+rand()*.28,base+.055+j*.019,i*5+j));
+     nodes.push(leaf(x1+facing*5,y1-9,angle+145,.44+rand()*.16,base+.065+j*.020,i*5+j+1));
+   }
+   nodes.push(flower(ex,ey,base+.11,.47+rand()*.19,i));
+   nodes.push(curl(ex-18*facing,ey+8,-facing,base+.09));
+   if(i%3===0)nodes.push(flower(x+facing*length*.68,y-lift*.45,base+.09,.31+rand()*.12,i+16));
+ }
+ // Interstem foliage creates the velvety density of real embroidery rather than isolated flower stamps.
+ for(let i=0;i<29;i++){
+   const y=1000-i*34;const p=.08+i*.026;const x= i%2?63+15*Math.sin(i*2.9):55+18*Math.cos(i*1.71);
+   nodes.push(leaf(x,y,-65+(rand()-.5)*60,.53+rand()*.38,p,i));
+   nodes.push(leaf(x+8,y-7,115+(rand()-.5)*60,.39+rand()*.22,p+.02,i+40));
+ }
+ const svg=`<svg class="embroidery ${side}" viewBox="0 0 250 1040" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false">${defs()}<g class="stems">${under.join('')}${branchPaths.join('')}</g><g class="foliage">${nodes.join('')}</g></svg>`;
+ return svg;
+}
+function makeCrown(){let nodes='',lines=''; const baseLeft='M-10 115 C75 95 126 80 188 77 C228 75 250 46 300 51 C330 55 360 70 394 58';
+ const baseRight='M1010 101 C930 102 884 76 821 72 C778 67 747 52 702 52 C674 54 646 65 617 61';
+ lines+=path(baseLeft,'crown-path',.79,.995);lines+=path(baseRight,'crown-path',.81,.995);
+ for(let i=0;i<15;i++){
+   let x=38+i*24,y=95-25*Math.sin(i/15*Math.PI)+Math.sin(i*1.3)*8;
+   nodes+=leaf(x,y,-21+(i%3)*15,.41+.10*Math.sin(i),.82+i*.01,i);
+   if(i%4===0)nodes+=flower(x+10,y-17,.84+i*.01,.36,i);
+   let xr=973-i*23.4,yr=90-29*Math.sin(i/15*Math.PI)+Math.cos(i*1.2)*9;
+   nodes+=leaf(xr,yr,-10-(i%3)*21,.39+.10*Math.cos(i),.83+i*.01,i+20);
+   if(i%4===1)nodes+=flower(xr-11,yr-17,.85+i*.01,.33,i+40);
+ }
+ return `<svg viewBox="0 0 1000 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${defs()}${lines}${nodes}</svg>`}
+if(scene==='clinic'){
+ document.getElementById('floral-root').innerHTML=makeVine('left')+makeVine('right');document.getElementById('crown-root').innerHTML=makeCrown();
+}
+const paths=[...document.querySelectorAll('.growpath')];const nodes=[...document.querySelectorAll('.growthnode')];
+paths.forEach(p=>{const len=p.getTotalLength();p.dataset.len=len;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;});
+function motionPosition(){const rect=stage.getBoundingClientRect();const scrollable=Math.max(1,stage.offsetHeight-innerHeight);return clamp((-rect.top+Number.parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header')))/scrollable)}
+let frame=0;const range=document.getElementById('scrub'), output=document.getElementById('percent');
+function paint(p){const v=reduced.matches?1:p;
+ range.value=Math.round(p*100);output.textContent=Math.round(p*100)+'%';
+ if(scene==='clinic'){
+  paths.forEach(el=>{const from=Number(el.dataset.from),to=Number(el.dataset.to);const t=smooth((v-from)/(to-from));el.style.strokeDashoffset=el.dataset.len*(1-t)});
+  nodes.forEach(el=>{const b=Number(el.dataset.birth);const k=smooth((v-b)/.07);el.style.opacity=k;const inner=el.querySelector('.scalein');if(inner)inner.setAttribute('transform',`scale(${(.42+k*.58).toFixed(3)})`);});
+  const mark=document.getElementById('end-mark');const reveal=smooth((v-.87)/.13);mark.style.opacity=reveal;mark.style.transform=`translateX(-50%) translateY(${(10*(1-reveal)).toFixed(1)}px)`;
+ }else{
+  const ep=reduced.matches?0:p;const a=document.querySelectorAll('.iris-flood');const shifts=[[-14,12,8],[15,-14,-12],[-12,-11,11],[11,12,5]];
+  a.forEach((el,i)=>{const [sx,sy,rot]=shifts[i];const t=ep*Math.PI*1.4;const dx=sx*Math.sin(t+i*.63)*2.6;const dy=sy*Math.cos(t+i*.46)*2.7;el.style.transform=`translate3d(${dx.toFixed(1)}%,${dy.toFixed(1)}%,0) rotate(${(rot*Math.sin(t)).toFixed(1)}deg) scale(${(1+.1*Math.sin(t+i)).toFixed(3)})`;el.style.opacity=(.71+.20*Math.sin(t+i)).toFixed(2)});
+  document.querySelector('.iris-veil').style.transform=`rotate(${(22*ep).toFixed(1)}deg) translate3d(${(-3+8*ep).toFixed(1)}%,0,0)`;
+  document.querySelector('.iris-sheen').style.transform=`translate3d(${(-28+55*ep).toFixed(1)}%,0,0)`;
+ }
+}
+function onScroll(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;paint(motionPosition())})}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);reduced.addEventListener('change',onScroll);
+function go(p){const top=stage.getBoundingClientRect().top+scrollY-Number.parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header'));const max=Math.max(0,stage.offsetHeight-innerHeight);window.scrollTo({top:top+max*p,behavior:'instant'});paint(p)}
+range.addEventListener('input',()=>go(range.value/100));document.getElementById('start').addEventListener('click',()=>go(0));document.getElementById('final').addEventListener('click',()=>go(1));onScroll();
+})();
+</script></body></html>
