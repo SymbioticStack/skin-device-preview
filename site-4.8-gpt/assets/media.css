@@ -28,3 +28,17 @@
   .hero-grid:has(> .sd47-visual){width:min(calc(100% - 64px),1280px);grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px}
   .hero-grid:has(> .sd47-visual) .sd47-visual{align-self:center}
 }
+
+.cos-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.cos-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+}

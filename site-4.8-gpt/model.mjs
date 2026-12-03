@@ -67,6 +67,12 @@ export function with48Defaults(input) {
   const d=withThematicDefaults(input);
   if (!d.settings || d.structure48===1) return d;
   d.structure48=1;
+  const cosmetics=d.cosmetology;
+  if(cosmetics?.galleryProducts?.length && !cosmetics.galleryMedia?.length){
+    cosmetics.galleryMedia=[
+      'sd-theme-studio','sd-theme-laser','sd-theme-rf','sd-theme-tattoo','sd-theme-carbon',
+    ];
+  }
   for(const page of d.pages??[]){
     if(Object.hasOwn(servicePages,page.slug)&&page.blocks?.[0]?.text===oldWarranty)
       page.blocks=structuredClone(servicePages[page.slug]);

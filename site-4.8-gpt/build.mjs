@@ -92,6 +92,9 @@ within('N',source=>{
   const remove=gallery.indexOf(',(0,p.jsx)(`p`,{className:`sub-h`,children:`Оборудование из каталога`})');
   if(remove<0)throw Error('Gallery product list missing');
   gallery=gallery.slice(0,remove)+']})})})';
+  gallery=swap(gallery,'(t.galleryMedia??[]).map(e=>(0,p.jsx)(Se,{id:e},e))',
+    '(t.galleryMedia??[]).some(e=>te(e))&&(0,p.jsx)(`div`,{className:`cos-gallery`,children:t.galleryMedia.filter(e=>te(e)).map(e=>(0,p.jsx)(Se,{id:e},e))})');
+
   const person=source.slice(p,f).replace(prefix+'specialist`',',(sdPerson(t.specialist)?(0,p.jsx)(`section`,{className:`band`,id:`specialist`')+':null)';
   source=source.slice(0,g)+person+gallery+source.slice(f);
   source=swap(source,'[`galereya`,`Галерея`],[`specialist`,`Специалист`]','...(sdPerson(t.specialist)?[[`specialist`,`Специалист`]]:[]),[`galereya`,`Галерея`]');

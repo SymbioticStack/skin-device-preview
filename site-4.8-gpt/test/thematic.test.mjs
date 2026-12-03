@@ -47,3 +47,20 @@ test('all four services and six courses render independent themed design slots',
   assert.equal(b.education.directions.find(i=>i.id==='edu-rf').visual.url,'./assets/theme-rf.webp');
   assert.deepEqual(b.products,a.products);
 });
+
+test('cosmetology gallery replaces old product references with thematic media and preserves later edits', () => {
+  const d=structuredClone(seed);
+  delete d.structure48;
+  d.cosmetology.galleryMedia=[];
+  d.cosmetology.galleryProducts=['product-from-4-7'];
+  const upgraded=projectContent(d);
+  assert.deepEqual(upgraded.cosmetology.galleryMedia,[
+    'sd-theme-studio','sd-theme-laser','sd-theme-rf','sd-theme-tattoo','sd-theme-carbon',
+  ]);
+  assert.ok(upgraded.cosmetology.galleryMedia.every(id=>upgraded.media.some(item=>item.id===id)));
+  assert.deepEqual(upgraded.products,projectContent(seed).products);
+  d.cosmetology.galleryMedia=['sd-theme-consultation'];
+  assert.deepEqual(projectContent(d).cosmetology.galleryMedia,['sd-theme-consultation']);
+  upgraded.cosmetology.galleryMedia=[];
+  assert.deepEqual(projectContent(upgraded).cosmetology.galleryMedia,[]);
+});
