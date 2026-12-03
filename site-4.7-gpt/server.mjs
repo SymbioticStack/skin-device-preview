@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { createSeed, projectContent, validate } from './model.mjs';
+import { createSeed, projectContent, validate, withThematicDefaults } from './model.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.resolve(process.env.SD47_STATE_DIR || path.join(root,'.state'));
@@ -116,7 +116,7 @@ http.createServer(async (req,res) => {
       if (!auth) return json(res,401,{error:'Войдите в редактор.'});
       if (get && route === 'api/state') {
         const s = read(savePath);
-        return json(res,200,{...summary(s),data:s.draft,publishedIds:s.published[0].data.products.filter(p=>p.visible!==false&&!p.archived).map(p=>p.id)});
+        return json(res,200,{...summary(s),data:withThematicDefaults(s.draft),publishedIds:s.published[0].data.products.filter(p=>p.visible!==false&&!p.archived).map(p=>p.id)});
       }
       if (get && route === 'api/backup') {
         res.setHeader('Content-Disposition','attachment; filename="skin-device-47-backup.json"');
@@ -164,7 +164,7 @@ http.createServer(async (req,res) => {
       if (!auth && !JSON.stringify(projectContent(read(savePath).published[0].data)).includes(JSON.stringify(base+route))) return json(res,404,{error:'Файл не найден.'});
       return file(res,path.join(dir,route));
     }
-    if (!route || ['index.html','boot.mjs','admin.mjs','model.mjs','forms.mjs','logo.webp','icons.svg','favicon.svg','snapshot.json'].includes(route) || /^assets\/[a-z][a-z.-]+\.(mjs|css|svg)$/.test(route)) return file(res,path.join(root,route || 'index.html'));
+    if (!route || ['index.html','boot.mjs','admin.mjs','model.mjs','forms.mjs','logo.webp','icons.svg','favicon.svg','snapshot.json'].includes(route) || /^assets\/[a-z][a-z.-]+\.(mjs|css|svg|webp)$/.test(route)) return file(res,path.join(root,route || 'index.html'));
     return json(res,404,{error:'Страница не найдена.'});
   } catch (error) {
     console.error('Request rejected:', error.code || error.name);

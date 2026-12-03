@@ -16,3 +16,15 @@
 .sd47-visual .sd47-video:not([open]) iframe{display:none}
 .sd47-visual .sd47-video[open] summary{inset:8px auto auto 8px;z-index:2}
 .sd47-visual .sd47-video[open] summary img{display:none}
+
+/* Thematic artwork keeps the slot stable between the designer, archive and upload variants. */
+.hero-grid .sd47-visual{align-self:start;width:100%}
+.cards .sd47-visual{margin:2px 0 8px;aspect-ratio:16/10;border-radius:12px}
+#format .sd47-visual,#galereya .sd47-visual{max-width:760px;margin:12px 0 18px;aspect-ratio:16/10}
+@media(max-width:600px){.hero-grid .sd47-visual{aspect-ratio:4/3}.cards .sd47-visual{aspect-ratio:16/10}}
+.hero-grid:has(> .sd47-visual){width:min(calc(100% - 32px),1280px);margin-inline:auto}
+.hero-grid:has(> .sd47-visual) .hero-plate{min-width:0;width:100%}
+@media(min-width:901px){
+  .hero-grid:has(> .sd47-visual){width:min(calc(100% - 64px),1280px);grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:28px}
+  .hero-grid:has(> .sd47-visual) .sd47-visual{align-self:center}
+}

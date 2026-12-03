@@ -1,4 +1,4 @@
-export function Visual({ slot, jsx, fallback = null }) {
+export function Visual({ slot, jsx, fallback = null, eager = false }) {
   if (!slot) return fallback;
   if (slot.hidden) return null;
   const content = slot.url ? (slot.provider === 'rutube'
@@ -13,11 +13,11 @@ export function Visual({ slot, jsx, fallback = null }) {
         jsx('summary',{children:[slot.cover ? jsx('img',{src:slot.cover,alt:'',loading:'lazy'}) : null,jsx('span',{children:'Смотреть видео'})]},'cover'),
         jsx('iframe',{title:slot.alt || 'Видео',allowFullScreen:true,loading:'lazy'},'player'),
       ] })
-    : jsx('img', { src: slot.url, alt: slot.alt ?? '', loading: 'lazy', decoding: 'async',
+    : jsx('img', { src: slot.url, alt: slot.alt ?? '', loading: eager ? 'eager' : 'lazy', fetchPriority: eager ? 'high' : 'auto', decoding: 'async',
       style: { objectPosition: slot.position ?? '50% 50%' },
       onError: e => { e.currentTarget.hidden = true; e.currentTarget.parentElement.dataset.failed = 'true'; } }))
     : null;
-  return jsx('figure', { className: 'sd47-visual', 'data-tone': slot.tone ?? 'jade', 'data-variant': slot.active,
+  return jsx('figure', { className: 'sd47-visual', 'data-tone': slot.tone ?? 'jade', 'data-variant': slot.active, 'data-image': slot.url ? 'set' : undefined,
     children: [content, slot.caption ? jsx('figcaption', { children: slot.caption }, 'caption') : null] });
 }
 export function updateDescription(page, route, data) {

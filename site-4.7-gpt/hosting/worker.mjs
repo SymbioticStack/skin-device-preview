@@ -1,4 +1,4 @@
-import { projectContent, validate } from '../model.mjs';
+import { projectContent, validate, withThematicDefaults } from '../model.mjs';
 import { assets, initial } from './bundle.mjs';
 
 const headers = {
@@ -22,7 +22,7 @@ async function seed(db) {
 async function status(db, includeData=false) {
   const [s,p,history]=await Promise.all([state(db),current(db),db.prepare('SELECT id,date,label FROM cms_publications ORDER BY sequence DESC').all()]);
   return {revision:s.revision,savedAt:s.saved_at,dirty:s.draft!==p.data,history:history.results,
-    publishedIds:publicData(p).products.map(p=>p.id),...(includeData?{data:JSON.parse(s.draft)}:{})};
+    publishedIds:publicData(p).products.map(p=>p.id),...(includeData?{data:withThematicDefaults(JSON.parse(s.draft))}:{})};
 }
 async function limitedBody(req,limit) {
   let total=0;const chunks=[];const reader=req.body?.getReader();

@@ -32,10 +32,15 @@ for (const [section, fn] of [['cosmetology','N'],['education','Te']]) {
   const end = js.indexOf('function ', start+10);
   let region = js.slice(start,end);
   if (!region.includes('(0,p.jsx)(xe,{id:t.heroProductId,eager:!0})')) throw Error(section);
-  region = region.replace('(0,p.jsx)(xe,{id:t.heroProductId,eager:!0})', '(0,p.jsx)(Visual,{slot:t.heroVisual,jsx:p.jsx,fallback:(0,p.jsx)(xe,{id:t.heroProductId,eager:!0})})');
+  region = region.replace('(0,p.jsx)(xe,{id:t.heroProductId,eager:!0})', '(0,p.jsx)(Visual,{slot:t.heroVisual,jsx:p.jsx,eager:!0})');
   region = region.replace('(0,p.jsx)(\`h3\`,{children:e.title})', '(0,p.jsx)(\`h3\`,{children:e.title}),(0,p.jsx)(Visual,{slot:e.visual,jsx:p.jsx})');
   if (section==='cosmetology') region=region.replace('(t.galleryMedia??[]).map', '(0,p.jsx)(Visual,{slot:t.galleryVisual,jsx:p.jsx}),(t.galleryMedia??[]).map');
-  if (section==='education') region=region.replace('t.formatMedia&&(0,p.jsx)(Se,{id:t.formatMedia})', '(0,p.jsx)(Visual,{slot:t.formatVisual,jsx:p.jsx,fallback:t.formatMedia&&(0,p.jsx)(Se,{id:t.formatMedia})})');
+  if (section==='education') {
+    region=region.replace('t.formatMedia&&(0,p.jsx)(Se,{id:t.formatMedia})', '(0,p.jsx)(Visual,{slot:t.formatVisual,jsx:p.jsx,fallback:t.formatMedia&&(0,p.jsx)(Se,{id:t.formatMedia})})');
+    const thumbnail = 'n&&(0,p.jsx)(`span`,{className:`card-thumb`,children:(0,p.jsx)(`img`,{src:n.photo,alt:n.title,loading:`lazy`})})';
+    if (!region.includes(thumbnail)) throw Error('Education thumbnail seam changed');
+    region=region.replace(thumbnail, '!e.visual&&'+thumbnail);
+  }
   js=js.slice(0,start)+region+js.slice(end);
 }
 replaceOnce('function Se({id:e})', 'function Se({id:e})');
@@ -52,6 +57,9 @@ replaceOnce('children:[e.format,`. `,e.schedule,`.`]', 'children:[e.summary,e.fo
 replaceOnce('default:return null}})]})})})}):(0,p.jsx)(Ee,{r:e})}', 'default:return null}}),t.faq?.length?(0,p.jsx)(_e,{items:t.faq}):null]})})})}):(0,p.jsx)(Ee,{r:e})}');
 replaceOnce('children:r},n===`catalog`&&e.section?`p`:n)', 'children:[r,n===`home`&&(w.content.faqs?.length||w.content.reviews?.length)?(0,p.jsxs)(`section`,{className:`band shell`,children:[w.content.faqs?.length?(0,p.jsx)(_e,{items:w.content.faqs}):null,w.content.reviews?.filter(x=>x.status===`подтверждено`).map(x=>(0,p.jsxs)(`blockquote`,{children:[x.text,x.author&&(0,p.jsx)(`cite`,{children:x.author})]},x.id))]}):null]},n===`catalog`&&e.section?`p`:n)');
 replaceOnce('`Цена по запросу`','`Уточнить стоимость`');
+replaceOnce('children:`Суммы публикуются только после подтверждения актуального прайса заказчицей.`','children:`Стоимость зависит от процедуры и зоны. Уточните её при записи.`');
+replaceOnce('children:`Без фото пациентов и «до/после» на первом плане. Только материалы с подтверждёнными правами и согласиями.`','children:`Консультация помогает выбрать процедуру и уточнить условия записи.`');
+replaceOnce('(0,p.jsx)(`h1`,{children:`SKIN DEVICE`})','(0,p.jsx)(`h1`,{children:`Контакты SKIN DEVICE`})');
 writeFileSync(new URL('./assets/public.mjs', import.meta.url), js);
 const legacy = JSON.parse(readFileSync(new URL('../site-4.0-data/content.json', import.meta.url), 'utf8'));
 writeFileSync(new URL('./snapshot.json', import.meta.url), JSON.stringify(projectContent(createSeed(legacy))));

@@ -1,6 +1,51 @@
 export const modeNames = { design: 'Дизайнерское оформление', archive: 'Архивный оригинал', upload: 'Новый материал' };
 export const trustStates = ['черновик', 'требует проверки', 'подтверждено'];
 export const slot = (archive = '', tone = 'jade') => ({ active: 'design', archive, upload: '', design: '', hidden: false, alt: '', caption: '', x: 50, y: 50, tone });
+export const thematicMedia = {
+  studio: ['Кабинет косметологии', 'Иллюстрация кабинета с креслом для процедур и косметологическим аппаратом'],
+  laser: ['Диодная лазерная эпиляция', 'Иллюстрация манипулы диодного лазера с прямоугольным рабочим окном'],
+  rf: ['Микроигольчатый RF-лифтинг', 'Иллюстрация RF-манипулы и отдельного учебного картриджа'],
+  tattoo: ['Удаление татуажа', 'Иллюстрация лазерной манипулы рядом с учебным образцом пигмента'],
+  carbon: ['Карбоновый пилинг', 'Иллюстрация карбонового состава, кисти и лазерного аппликатора'],
+  training: ['Обучение работе с лазером', 'Иллюстрация учебного места с лазерной установкой и тренировочным образцом'],
+  practice: ['Практические занятия', 'Иллюстрация рабочего стола с защитными очками и учебным образцом'],
+  smas: ['Обучение SMAS-лифтингу', 'Иллюстрация ультразвуковой манипулы и учебного образца'],
+  fractional: ['Фракционный лазер', 'Иллюстрация насадки фракционного лазера и учебного образца'],
+  body: ['Криолиполиз', 'Иллюстрация охлаждающих аппликаторов для работы с телом'],
+  consultation: ['Консультация', 'Иллюстрация зоны консультации с двумя креслами и круглым столом'],
+};
+
+const serviceThemes = { 'svc-laser':'laser', 'svc-rf':'rf', 'svc-tattoo':'tattoo', 'svc-carbon':'carbon' };
+const courseThemes = { 'edu-laser':'laser', 'edu-tattoo':'tattoo', 'edu-smas':'smas', 'edu-fractional':'fractional', 'edu-rf':'rf', 'edu-body':'body' };
+
+// Supply design defaults to existing snapshots without changing storage or
+// overwriting a saved archive, upload, crop, hidden flag, or explicit design.
+export function withThematicDefaults(input) {
+  const d = structuredClone(input);
+  if (!d.cosmetology || !d.education || !Array.isArray(d.media) || d.thematicDefaults === 1) return d;
+  d.thematicDefaults = 1;
+  for (const [key,[title,alt]] of Object.entries(thematicMedia)) {
+    const id = 'sd-theme-'+key;
+    if (!d.media.some(item=>item.id===id)) d.media.push({
+      id, title, alt, sourceKind:'design', provider:'image', url:'./assets/theme-'+key+'.webp',
+      caption: ['studio','training','consultation'].includes(key) ? 'Тематическая иллюстрация' : '',
+      status:'подтверждено', allowedForReview:true, hidden:false, section:'Дизайнерская серия',
+      note:'Постановочная иллюстрация. Не фото кабинета, специалиста или результата процедуры.',
+    });
+  }
+  function fill(record, field, key, tone='jade') {
+    if (!key) return;
+    const value = record[field] ?? slot('',tone);
+    if (!value.design) record[field] = { ...value, design:'sd-theme-'+key };
+  }
+  fill(d.cosmetology,'heroVisual','studio');
+  fill(d.cosmetology,'galleryVisual','consultation');
+  fill(d.education,'heroVisual','training','warm');
+  fill(d.education,'formatVisual','practice','warm');
+  for (const service of d.cosmetology.services ?? []) fill(service,'visual',serviceThemes[service.id]);
+  for (const course of d.education.directions ?? []) fill(course,'visual',courseThemes[course.id],'warm');
+  return d;
+}
 export function createSeed(legacy) {
   const d = structuredClone(legacy);
   d.settings.formEndpoint = '';
@@ -50,18 +95,20 @@ export function createSeed(legacy) {
     if (/соц|материн/i.test(p.title)) p.blocks = [{type:'text', text:'Уточните комплект документов на выбранную модель для подачи заявки на социальный контракт.', visible:true}];
     if (/сертиф/i.test(p.title)) p.blocks = [{type:'text', text:'Запросите документы на конкретную модель перед покупкой.', visible:true}];
   });
-  return d;
+  return withThematicDefaults(d);
 }
 export function safeUrl(value) {
   if (typeof value !== 'string' || /[\s\\]/.test(value)) return '';
   if (/^#\/[a-z\d][^<>]*$/i.test(value) || /^\/(?:site-4\.7-gpt\/)?uploads\/[\da-f]{64}\.(?:png|jpg|webp)$/i.test(value)) return value;
+  const match = /^\.\/assets\/theme-([a-z]+)\.webp$/.exec(value);
+  if (match && Object.hasOwn(thematicMedia, match[1])) return value;
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
   } catch { return ''; }
 }
 export function projectContent(input) {
-  const d = structuredClone(input);
+  const d = withThematicDefaults(input);
   const items = new Map((d.media ?? []).map(item => [item.id, item]));
   const usable = item => item && !item.hidden && item.allowedForReview === true && safeUrl(item.url);
   function clean(record) {
