@@ -1,0 +1,4 @@
+.state/
+.env
+assets/public.mjs
+snapshot.json
