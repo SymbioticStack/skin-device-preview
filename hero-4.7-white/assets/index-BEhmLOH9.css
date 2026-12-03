@@ -900,23 +900,47 @@ html, body { overflow-x: clip; }            /* overflow-x:hidden on html+body ma
 .first-screen.hero-white .tilted-hero::after { content: none; }
 .first-screen.hero-white .tilted-fade { display: none; }
 
-/* 1.5px card outline via inset shadows so slice geometry (and the 3px overlap) does not shift. */
-.first-screen.hero-white .tilted-slice {
-  box-shadow:
-    inset 0 1.5px 0 var(--card-line),
-    inset 0 -1.5px 0 var(--card-line);
+/* leftover dark-band space: don't stretch the first screen to 100dvh on desktop.
+   A shorter wrap plus a slightly higher axis (Home props) halves the empty gap
+   under the buttons without shrinking the cards much, and keeps space under them. */
+@media (min-width: 701px) {
+  .first-screen.hero-white { min-height: 0; }
+  .first-screen.hero-white .hero-copy { padding-bottom: 12px; }
+  .first-screen.hero-white .showcase-wrap {
+    flex: 0 0 auto;
+    height: clamp(380px, 48vh, 440px);
+    min-height: 380px;
+    background: #ffffff;
+  }
 }
-.first-screen.hero-white .tilted-slice.is-first {
+
+/* Frame on a ::after overlay ABOVE the photo. Inset box-shadow on the slice itself
+   sits under the absolutely-positioned image, so only the radius arcs were visible.
+   Overlay keeps slice box size unchanged (3px overlap + projection intact).
+   Top/bottom on every slice; left only on first, right only on last; radius inherited. */
+.first-screen.hero-white .tilted-slice { box-shadow: none; }
+.first-screen.hero-white .tilted-slice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
   box-shadow:
-    inset 1.5px 0 0 var(--card-line),
-    inset 0 1.5px 0 var(--card-line),
-    inset 0 -1.5px 0 var(--card-line);
+    inset 0 1.5px 0 0 var(--card-line),
+    inset 0 -1.5px 0 0 var(--card-line);
 }
-.first-screen.hero-white .tilted-slice.is-last {
+.first-screen.hero-white .tilted-slice.is-first::after {
   box-shadow:
-    inset -1.5px 0 0 var(--card-line),
-    inset 0 1.5px 0 var(--card-line),
-    inset 0 -1.5px 0 var(--card-line);
+    inset 1.5px 0 0 0 var(--card-line),
+    inset 0 1.5px 0 0 var(--card-line),
+    inset 0 -1.5px 0 0 var(--card-line);
+}
+.first-screen.hero-white .tilted-slice.is-last::after {
+  box-shadow:
+    inset -1.5px 0 0 0 var(--card-line),
+    inset 0 1.5px 0 0 var(--card-line),
+    inset 0 -1.5px 0 0 var(--card-line);
 }
 .first-screen.hero-white .showcase-static-row a {
   border: 1.5px solid var(--card-line);
