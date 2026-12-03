@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Профессиональное косметологическое оборудование, аппаратная косметология и обучение.">
+  <title>SKIN DEVICE — профессиональное оборудование для косметологии</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="home.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="shell header">
+      <a href="./" class="brand" aria-label="SKIN DEVICE, главная"><img src="assets/logo.webp" alt="SKIN DEVICE"></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="primary">Меню <span aria-hidden="true">☰</span></button>
+      <nav id="primary" aria-label="Основное меню">
+        <a data-route="/katalog">Оборудование</a><a data-route="/kosmetologiya">Косметология</a><a data-route="/obuchenie">Обучение</a><a href="#about">О компании</a><a data-route="/kontakty">Контакты</a>
+      </nav>
+      <a class="button header-cta" data-route="/kontakty/zayavka">Оставить заявку</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="h1">
+      <div class="shell hero-copy">
+        <h1 id="h1">Профессиональное оборудование для косметологии</h1>
+        <p>Для клиник, салонов и косметологических кабинетов. Поможем подобрать аппарат под задачи кабинета, обучим работе и сопроводим после покупки.</p>
+        <div class="actions"><a class="button" data-route="/katalog">Каталог оборудования</a><a class="button" data-route="/kontakty/zayavka">Подобрать аппарат</a></div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/reference.webp" alt="Художественная иллюстрация на тему косметологии">
+        <figcaption>Иллюстрация</figcaption>
+      </figure>
+    </section>
+    <section class="equipment" aria-labelledby="equipment-title">
+      <div class="shell section-top">
+        <h2 id="equipment-title">Оборудование</h2>
+        <p>Аппараты для косметологии и эстетических процедур.</p>
+        <a class="button" data-route="/katalog">Весь каталог оборудования</a>
+      </div>
+      <div class="orbit" role="region" aria-label="Витрина оборудования" aria-roledescription="карусель" tabindex="0">
+        <div class="plinth" aria-hidden="true"></div>
+        <div class="stage"></div>
+      </div>
+      <div class="carousel-controls" aria-label="Управление витриной">
+        <button data-prev type="button" aria-label="Предыдущий аппарат">←</button>
+        <div class="dots" aria-label="Выбор аппарата"></div>
+        <button data-next type="button" aria-label="Следующий аппарат">→</button>
+        <button data-pause type="button" aria-label="Остановить вращение" title="Остановить вращение">Ⅱ</button>
+        <p class="sr-only" aria-live="polite" data-status></p>
+      </div>
+    </section>
+    <section class="shell directions" aria-labelledby="directions-title">
+      <div class="section-top"><h2 id="directions-title">Направления</h2><p>Оборудование, аппаратная косметология и обучение специалистов.</p></div>
+      <div class="direction-grid">
+        <article class="direction"><div class="direction-photo crop crop-catalog" aria-hidden="true"></div><div class="jade disclosure"><button aria-expanded="false" aria-controls="direction-catalog">Каталог оборудования</button><div id="direction-catalog" class="direction-detail" inert><p>Подбор аппаратов под задачи вашего кабинета.</p><a class="button" data-route="/katalog">Перейти в каталог</a></div></div></article>
+        <article class="direction"><div class="direction-photo crop crop-cos" aria-hidden="true"></div><div class="jade disclosure"><button aria-expanded="false" aria-controls="direction-cos">Косметология</button><div id="direction-cos" class="direction-detail" inert><p>Аппаратные процедуры и консультация по выбору программы ухода.</p><a class="button" data-route="/kosmetologiya">Посмотреть процедуры</a></div></div></article>
+        <article class="direction"><div class="direction-photo crop crop-edu" aria-hidden="true"></div><div class="jade disclosure"><button aria-expanded="false" aria-controls="direction-edu">Обучение</button><div id="direction-edu" class="direction-detail" inert><p>Программы для специалистов, работающих на косметологическом оборудовании.</p><a class="button" data-route="/obuchenie">Выбрать обучение</a></div></div></article>
+      </div>
+    </section>
+    <section class="shell purchase" aria-labelledby="purchase-title">
+      <div class="section-top"><h2 id="purchase-title">Покупка и сопровождение</h2><p>Условия заказа, документы и помощь с оборудованием.</p></div>
+      <ul class="support">
+        <li><a data-route="/info/oplata-dostavka"><span data-icon="truck"></span>Доставка</a></li>
+        <li><a data-route="/info/sertifikaciya"><span data-icon="file"></span>Документы</a></li>
+        <li><a data-route="/info/garantiya"><span data-icon="shield"></span>Гарантия</a></li>
+        <li><a data-route="/info/rassrochka"><span data-icon="card"></span>Рассрочка</a></li>
+        <li><a data-route="/info/servis"><span data-icon="tool"></span>Сервис</a></li>
+        <li><a data-route="/kontakty/zayavka"><span data-icon="talk"></span>Консультация</a></li>
+      </ul>
+    </section>
+    <section id="about" class="shell about">
+      <div class="about-photo crop crop-about" role="img" aria-label="Иллюстрация интерьера SKIN DEVICE"><span>Иллюстрация</span></div>
+      <div><h2>О компании</h2><p>SKIN DEVICE поставляет профессиональное косметологическое оборудование для клиник, салонов и кабинетов. Помогаем выбрать аппарат, освоить работу на нём и разобраться с вопросами после покупки.</p><a class="button" data-route="/kontakty">Связаться с нами</a></div>
+    </section>
+    <section class="shell faq" aria-labelledby="faq-title">
+      <div class="section-top"><h2 id="faq-title">Частые вопросы</h2><p>Что важно уточнить перед заказом оборудования.</p></div>
+      <div class="faq-grid">
+        <details><summary>Как выбрать подходящий аппарат?</summary><p>Расскажите, для каких задач нужен аппарат. Начать можно с <a data-route="/kontakty/zayavka">консультации по подбору</a>.</p></details>
+        <details><summary>Какие документы идут с оборудованием?</summary><p>Комплект документов зависит от модели. Подробнее в разделе <a data-route="/info/sertifikaciya">«Сертификация»</a>.</p></details>
+        <details><summary>Предусмотрено ли обучение?</summary><p>Откройте <a data-route="/obuchenie">страницу обучения</a>, чтобы выбрать направление и запросить программу.</p></details>
+        <details><summary>Куда обратиться по гарантии или ремонту?</summary><p>Условия покупки описаны в разделе <a data-route="/info/garantiya">«Гарантия»</a>. По вопросам ремонта откройте <a data-route="/info/servis">«Ремонт и сервис»</a>.</p></details>
+      </div>
+    </section>
+    <section class="shell">
+      <div class="jade closing"><div><h2>Подберём решение для вашего бизнеса</h2><p>Расскажите, какие процедуры планируете и какое оборудование уже используете.</p></div><a class="button" data-route="/kontakty/zayavka">Получить консультацию</a></div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer">
+      <div><a href="./" class="brand"><img src="assets/logo.webp" alt="SKIN DEVICE"></a><p>Оборудование, аппаратная косметология и обучение.</p></div>
+      <div><b>Направления</b><a data-route="/katalog">Оборудование</a><a data-route="/kosmetologiya">Косметология</a><a data-route="/obuchenie">Обучение</a></div>
+      <div><b>Клиентам</b><a data-route="/info/oplata-dostavka">Оплата и доставка</a><a data-route="/info/garantiya">Гарантия</a><a data-route="/info/servis">Ремонт и сервис</a></div>
+      <div><b>Контакты</b><a data-route="/kontakty">Как связаться</a><a data-route="/kontakty/zayavka">Заявка на подбор</a></div>
+    </div>
+  </footer>
+</body>
+</html>
