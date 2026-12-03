@@ -6,6 +6,8 @@ export function pose(offset,spacing,radius,lift=0) {
     x:(radius+lift)*Math.sin(phase),
     z:(radius+lift)*Math.cos(phase)-radius,
     degrees:phase*180/Math.PI,
+    tilt:7.5+2*(1-Math.cos(phase)),
+    bank:-3.7*Math.sin(phase),
   };
 }
 
@@ -24,7 +26,13 @@ export function mountOrbit(root,products,link) {
   const cruise=.20;
   let position=0,velocity=cruise,target=null,hover=null,focus=null,pointer=null;
   let manuallyPaused=false,visible=true,lastFrame=0,suppressUntil=0,previousIndex=-1;
-  let step=207,radius=670,edge=3.25;
+  let step=207,radius=670,edge=3.25,fade=.8;
+  function setHover(card) {
+    if(pointer||performance.now()<suppressUntil) return;
+    const index=card?Number(card.dataset.index):null;
+    if (index!==null&&hover!==index) velocity=0;
+    hover=index;
+  }
   const tiles=products.map(({id,title,label,slug},i)=>{
     const holder=document.createElement('div');
     holder.className='tile';
@@ -35,26 +43,31 @@ export function mountOrbit(root,products,link) {
     if(i>2&&i<products.length-2)img.loading='lazy';
     const name=document.createElement('span');name.className='tile-name';name.textContent=label;
     const media=document.createElement('span');media.className='tile-media';media.append(img);
-    a.append(media,name);holder.append(a);stage.append(holder);
+    const face=document.createElement('span');face.className='tile-face';face.append(media,name);
+    a.append(face);holder.append(a);stage.append(holder);
     const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',title);
     dot.addEventListener('click',()=>goTo(i));dots.append(dot);
-    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pointer)hover=i;});
+    a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')setHover(a);});
     a.addEventListener('pointerleave',()=>{if(hover===i)hover=null;});
-    a.addEventListener('focus',()=>{focus=i;});
+    a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))focus=i;});
     a.addEventListener('blur',()=>{focus=null;});
-    return {holder,a,dot,lift:0};
+    return {holder,a,face,dot,lift:0};
   });
   const indexAt=value=>((Math.round(value)%tiles.length)+tiles.length)%tiles.length;
   function paint(dt=0) {
     for(let i=0;i<tiles.length;i++){
       const tile=tiles[i];
       const offset=wrap(i-position,tiles.length);
-      tile.lift=reduced.matches?0:approach(tile.lift,hover===i&&!pointer?29:0,dt,.105);
-      const {x,z,degrees}=pose(offset,step,radius,tile.lift);
-      const opacity=Math.max(0,Math.min(1,(edge-Math.abs(offset))/.75));
-      const shown=opacity>.08 && (Math.abs(offset)<edge-.15 || focus===i);
-      tile.holder.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${degrees.toFixed(2)}deg)`;
-      tile.holder.style.opacity=opacity.toFixed(3);
+      const active=hover===i&&!pointer;
+      tile.lift=reduced.matches?0:approach(tile.lift,active?25:0,dt,.105);
+      const {x,z,degrees,tilt,bank}=pose(offset,step,radius);
+      const progress=Math.max(0,Math.min(1,(edge-Math.abs(offset))/fade));
+      const opacity=progress*progress*(3-2*progress);
+      const shown=opacity>.1 && Math.abs(offset)<edge-.1;
+      tile.holder.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${degrees.toFixed(2)}deg) rotateX(${tilt.toFixed(2)}deg) rotateZ(${bank.toFixed(2)}deg)`;
+      tile.face.style.transform=`translateZ(${tile.lift.toFixed(2)}px)`;
+      tile.face.style.opacity=opacity.toFixed(3);
+      tile.holder.toggleAttribute('data-active',active);
       if(focus!==i){tile.holder.setAttribute('aria-hidden',String(!shown));tile.a.tabIndex=shown?0:-1;}
     }
     const current=indexAt(position);
@@ -65,12 +78,15 @@ export function mountOrbit(root,products,link) {
     }
   }
   function resize(){
-    const width=root.clientWidth;
-    const card=width<660?Math.max(156,Math.min(214,width*.46)):Math.min(242,Math.max(190,width*.178));
-    step=card*(width<660?.9:.99);
-    radius=step*3.13;
-    edge=width<660?1.86:width<920?2.55:3.33;
+    const width=root.clientWidth, height=root.clientHeight;
+    const compact=matchMedia('(max-width: 700px)').matches;
+    const card=compact?Math.min(176,width*.49,height*.74):Math.min(222,width*.265,height*.75);
+    step=card*(compact?1.13:1.04);
+    radius=step*(compact?2.54:3.10);
+    edge=compact?1.78:width<830?2.62:3.30;
+    fade=compact?.76:.85;
     root.style.setProperty('--tile',card+'px');
+    root.style.setProperty('--perspective',radius*(compact?1.24:1.49)+'px');
     paint();
   }
   function syncPause(){
@@ -101,7 +117,7 @@ export function mountOrbit(root,products,link) {
   root.addEventListener('pointermove',e=>{
     if(!pointer){
       if(mouse.matches&&e.pointerType==='mouse'){
-        const card=e.target.closest('.tile-card');hover=card?Number(card.dataset.index):null;
+        setHover(e.target.closest('.tile-card'));
       }
       return;
     }
@@ -110,7 +126,7 @@ export function mountOrbit(root,products,link) {
     if(!pointer.drag){
       if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>9){pointer=null;return;}
       if(Math.abs(dx)<7)return;
-      pointer.drag=true;root.setPointerCapture(e.pointerId);root.classList.add('dragging');
+      pointer.drag=true;root.setPointerCapture(e.pointerId);
     }
     const delta=-(e.clientX-pointer.last)/step;
     const seconds=Math.max(.012,(e.timeStamp-pointer.time)/1000);
@@ -119,13 +135,15 @@ export function mountOrbit(root,products,link) {
   });
   function release(e,cancel=false) {
     if(!pointer||e.pointerId!==pointer.id)return;
-    if(pointer.drag){
+    const wasDrag=pointer.drag;
+    if(wasDrag){
       suppressUntil=performance.now()+360;
       const hold=(e.timeStamp-pointer.time)/1000;
       velocity=cancel||hold>.095?0:Math.min(7.5,Math.max(-7.5,pointer.speed));
       if(reduced.matches){position=Math.round(position);velocity=0;paint();}
     }
-    pointer=null;root.classList.remove('dragging');
+    pointer=null;
+    if(e.pointerType==='mouse'&&!cancel&&!wasDrag) setHover(e.target.closest('.tile-card'));
   }
   window.addEventListener('pointerup',e=>release(e));
   window.addEventListener('pointercancel',e=>release(e,true));

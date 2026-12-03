@@ -1,3 +1,4 @@
+import { mountOpening } from './opening.mjs';
 import { mountOrbit } from './orbit.mjs';
 import { products } from './products.mjs';
 
@@ -40,14 +41,4 @@ for(const el of document.querySelectorAll('[data-icon]')){
   el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[el.dataset.icon]}"/></svg>`;
 }
 
-const equip=document.querySelector('.equipment');
-const still=matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px)');
-let pending=false;
-function shift() {
-  pending=false;
-  const amount=still.matches?0:Math.min(38,Math.max(0,window.scrollY)*.18);
-  equip.style.transform=amount?`translateY(-${amount}px)`:'';
-}
-window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(shift);}},{passive:true});
-still.addEventListener('change',shift);
-shift();
+mountOpening(document.querySelector('.opening'));
