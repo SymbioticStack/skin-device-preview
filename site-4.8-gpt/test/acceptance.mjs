@@ -79,6 +79,7 @@ try {
   await admin.getByText('Изменения сохранены в черновике.').waitFor();
   await publishUI();
   await site.goto(url+'#/kosmetologiya');
+  await site.reload(); // A published content snapshot is read on a new document load.
   await site.getByText('Тест редактора процедуры').waitFor();
   assert.ok(await site.locator('[data-variant=archive] img').count());
   pass('CMS switches procedure to archive and renders edited text');
@@ -95,11 +96,11 @@ try {
   const original=draft.data.cosmetology.services.find(x=>x.id===rf.id);
   assert.ok(draft.data.media.some(x=>x.id===original.visual.archive));
   const uploaded = draft.data.media.find(x=>x.id===original.visual.upload);
-  assert.ok(uploaded);assert.equal((await fetch(origin+uploaded.url)).status,404);
+  assert.ok(uploaded);assert.equal((await fetch(new URL(uploaded.url,origin))).status,404);
   await publishUI();
   await site.reload();
   await site.locator('[data-variant=upload] img').waitFor();
-  assert.equal((await fetch(origin+uploaded.url)).status,200);
+  assert.equal((await fetch(new URL(uploaded.url,origin))).status,200);
   pass('Uploaded original stays private until publication, archived option retained, chosen image rendered');
   [,draft]=await api('state');
   let edited=structuredClone(draft.data);

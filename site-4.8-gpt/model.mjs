@@ -63,19 +63,42 @@ const servicePages = {
     {type:'cta',text:'Запросить консультацию по сервису',href:'#/kontakty/zayavka',visible:true},
   ],
 };
+const courseSummaries = {
+  'edu-laser':'Для специалистов, которые хотят освоить работу с оборудованием для лазерной эпиляции.',
+  'edu-tattoo':'Для мастеров татуажа и специалистов, которых интересует лазерное удаление пигмента.',
+  'edu-smas':'Для косметологов, которые знакомятся с аппаратной методикой SMAS-лифтинга.',
+  'edu-fractional':'Для специалистов аппаратной косметологии, которым нужно разобраться в работе фракционного лазера.',
+  'edu-rf':'Для специалистов, которые хотят изучить оборудование для RF-лифтинга и LPG-массажа.',
+  'edu-body':'Для специалистов по коррекции фигуры, которых интересуют криолиполиз и аппаратные процедуры для тела.',
+};
+
 export function with48Defaults(input) {
   const d=withThematicDefaults(input);
-  if (!d.settings || d.structure48===1) return d;
-  d.structure48=1;
-  const cosmetics=d.cosmetology;
-  if(cosmetics?.galleryProducts?.length && !cosmetics.galleryMedia?.length){
-    cosmetics.galleryMedia=[
-      'sd-theme-studio','sd-theme-laser','sd-theme-rf','sd-theme-tattoo','sd-theme-carbon',
-    ];
+  if (!d.settings) return d;
+  if (d.structure48 !== 1) {
+    d.structure48=1;
+    const cosmetics=d.cosmetology;
+    if(cosmetics?.galleryProducts?.length && !cosmetics.galleryMedia?.length){
+      cosmetics.galleryMedia=[
+        'sd-theme-studio','sd-theme-laser','sd-theme-rf','sd-theme-tattoo','sd-theme-carbon',
+      ];
+    }
+    for (const page of d.pages??[]) {
+      if (Object.hasOwn(servicePages,page.slug) && page.blocks?.[0]?.text===oldWarranty)
+        page.blocks=structuredClone(servicePages[page.slug]);
+    }
   }
-  for(const page of d.pages??[]){
-    if(Object.hasOwn(servicePages,page.slug)&&page.blocks?.[0]?.text===oldWarranty)
-      page.blocks=structuredClone(servicePages[page.slug]);
+  if (d.presentation48 !== 1) {
+    d.presentation48=1;
+    for (const course of d.education?.directions??[]) {
+      const legacy='Профессиональное обучение по направлению «'+course.title+'». Программа, продолжительность и стоимость сообщаются при записи.';
+      if (course.summary===legacy && Object.hasOwn(courseSummaries,course.id)) course.summary=courseSummaries[course.id];
+    }
+    const profiles=[[d.cosmetology?.specialist,'studio','jade'],[d.education?.teacher,'practice','warm']];
+    for (const [profile,key,tone] of profiles) {
+      if (!profile || profile.visual?.design) continue;
+      profile.visual={...(profile.visual??slot('',tone)),design:'sd-theme-'+key};
+    }
   }
   return d;
 }

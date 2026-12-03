@@ -4,8 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { createSeed, projectContent, validate, with48Defaults } from './model.mjs';
+import { lessonMedia } from './hosting/lesson-media.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const lessonDir=process.env.SD48_LESSONS_DIR && path.resolve(process.env.SD48_LESSONS_DIR);
 const dir = path.resolve(process.env.SD47_STATE_DIR || path.join(root,'.state'));
 const base = '/site-4.8-gpt/';
 const port = Number(process.env.PORT || 4177);
@@ -71,7 +73,7 @@ function file(res, filename) {
 function publicationErrors(d) {
   const errors = validate(d);
   for (const item of d.media ?? []) {
-    if (item.allowedForReview && !item.hidden && item.sourceKind !== 'archive' && /^\/site-4\.7-gpt\/uploads\//.test(item.url)) {
+    if (item.allowedForReview && !item.hidden && item.sourceKind !== 'archive' && /^\/site-4\.8-gpt\/uploads\//.test(item.url)) {
       if (!fs.existsSync(path.join(dir, 'uploads', path.basename(item.url)))) errors.push('Отсутствует оригинал файла: '+item.title);
     }
   }
@@ -90,7 +92,7 @@ http.createServer(async (req,res) => {
     const route = url.pathname.slice(base.length);
     const sid = sessionId(req), auth = !!sid && (sessions.get(sid) || 0) > Date.now();
     const get = req.method === 'GET';
-    if (!get && req.headers.origin !== configuredOrigin) return json(res,403,{error:'Источник запроса не совпадает с адресом редактора.'});
+    if (!get && req.method !== 'HEAD' && req.headers.origin !== configuredOrigin) return json(res,403,{error:'Источник запроса не совпадает с адресом редактора.'});
     if (route === 'api/login' && req.method === 'POST') {
       const now = Date.now();
       for (const [key,x] of attempts) if (x.until <= now) attempts.delete(key);
@@ -114,6 +116,18 @@ http.createServer(async (req,res) => {
     if (get && route === 'api/session') return json(res,200,{authenticated:auth,available:true});
     if (route.startsWith('api/')) {
       if (!auth) return json(res,401,{error:'Войдите в редактор.'});
+      if ((get || req.method==='HEAD') && route.startsWith('api/lessons/')) {
+        const name=route.slice('api/lessons/'.length);
+        const exists=name=>lessonDir && fs.existsSync(path.join(lessonDir,name));
+        if (name==='index.json') return json(res,200,['site','cms'].filter(id=>exists(id+'.mp4')&&exists(id+'.vtt')));
+        const match=/^(site|cms)\.(mp4|vtt)$/.exec(name);
+        if (!match || !exists(name)) return json(res,404,{error:'Материал не найден.'});
+        const media=lessonMedia(fs.readFileSync(path.join(lessonDir,name)),match[2],new Request(url,{method:req.method,headers:req.headers}));
+        res.writeHead(media.status,Object.fromEntries(media.headers));
+        res.end(media.body?Buffer.from(await media.arrayBuffer()):undefined);
+        return;
+      }
+
       if (get && route === 'api/state') {
         const s = read(savePath);
         return json(res,200,{...summary(s),data:with48Defaults(s.draft),publishedIds:s.published[0].data.products.filter(p=>p.visible!==false&&!p.archived).map(p=>p.id)});
@@ -164,7 +178,7 @@ http.createServer(async (req,res) => {
       if (!auth && !JSON.stringify(projectContent(read(savePath).published[0].data)).includes(JSON.stringify(base+route))) return json(res,404,{error:'Файл не найден.'});
       return file(res,path.join(dir,route));
     }
-    if (!route || ['index.html','boot.mjs','admin.mjs','model.mjs','forms.mjs','copy.mjs','help.mjs','logo.webp','icons.svg','favicon.svg','snapshot.json'].includes(route) || /^assets\/[a-z][a-z.-]+\.(mjs|css|svg|webp)$/.test(route)) return file(res,path.join(root,route || 'index.html'));
+    if (!route || ['index.html','boot.mjs','admin.mjs','model.mjs','forms.mjs','copy.mjs','help.mjs','lessons.mjs','logo.webp','icons.svg','favicon.svg','snapshot.json'].includes(route) || /^assets\/[a-z][a-z.-]+\.(mjs|css|svg|webp)$/.test(route)) return file(res,path.join(root,route || 'index.html'));
     return json(res,404,{error:'Страница не найдена.'});
   } catch (error) {
     console.error('Request rejected:', error.code || error.name);

@@ -1,6 +1,7 @@
 import { mergeProducts, modeNames, safeUrl, slot, validate } from './model.mjs';
 import { navigation, schema, sectionTitle, tabs } from './forms.mjs';
 import { commonSteps, guide } from './help.mjs';
+import { lessons } from './lessons.mjs';
 
 const root = document.querySelector('#root');
 root.className = 'sd-admin';
@@ -116,7 +117,7 @@ function render() {
   <nav>${navigation.map(([id,label,icon])=>`<button data-action="nav" data-key="${id}" ${(group?.[0]??page)===id?'aria-current="page"':''}><span aria-hidden="true">${icon}</span>${label}</button>`).join('')}</nav>
   <footer><a class="btn" href="./#/" target="_blank" rel="noopener">Открыть сайт</a>${btn('Выйти','logout')}</footer></aside>
   <main class="desk">
-  <header class="top">${btn('Меню','menu','mobile',`aria-expanded="${mobileNavigation}"`)}<div><h1>${esc(sectionTitle(group?.[0]??page))}</h1><p>${isChanged()||workingChanged()?'Есть несохранённые правки':saved.dirty?'Изменения в черновике':'Тестовая версия'}</p></div><div class="actions"><label class="theme-label">Тема<select id="theme" aria-label="Тема редактора">${options([['system','Системная'],['light','Светлая'],['dark','Тёмная']],theme)}</select></label>${btn('Как пользоваться','help')}<a class="btn" href="./?draft=1#/" target="_blank" rel="noopener">Предпросмотр черновика</a></div></header>
+  <header class="top">${btn('Меню','menu','mobile',`aria-expanded="${mobileNavigation}"`)}<div><h1>${esc(sectionTitle(group?.[0]??page))}</h1><p>${isChanged()||workingChanged()?'Есть несохранённые правки':saved.dirty?'Изменения в черновике':'Тестовая версия'}</p></div><div class="actions"><label class="theme-label">Тема<select id="theme" aria-label="Тема редактора">${options([['system','Системная'],['light','Светлая'],['dark','Тёмная']],theme)}</select></label>${btn('Как пользоваться','help')}${btn('Обучение и инструкции','lessons')}<a class="btn" href="./?draft=1#/" target="_blank" rel="noopener">Предпросмотр черновика</a></div></header>
   ${notice?`<p class="flash" role="status">${esc(notice)}</p>`:''}${failure?`<p class="alert" role="alert">${esc(failure)}</p>`:''}
   ${group?`<div class="tabs">${group[1].map(([id,label])=>btn(label,'nav',id===page?'selected':'',`data-key="${id}"`)).join('')}</div>`:''}
   <div class="content" ${busy?'aria-busy="true"':''}>${page==='overview'?dashboard():page==='history'?history():working?editor():Array.isArray(listData)?list(listData):'<p>Раздел недоступен.</p>'}</div>
@@ -135,6 +136,33 @@ function fresh() {
   if (page==='products') return {id,externalId:id,slug:'',title:'',priceCents:null,categoryId:data.categories[0]?.id,visible:false,status:'черновик',photos:[],specs:[]};
   return {id,title:'',visible:false,status:'черновик'};
 }
+function lessonId() {
+  const query=location.hash.split('?')[1]??'';
+  const id=new URLSearchParams(query).get('lesson');
+  return lessons.some(lesson=>lesson.id===id)?id:'';
+}
+async function showLessons(selected='') {
+  const panel=root.querySelector('dialog');
+  if (panel.open) panel.close();
+  panel.innerHTML=`<form method="dialog" class="help-top"><div><small>Редактор · 4.8 GPT</small><h2 id="sd48-help-title">Обучение и инструкции</h2></div><button class="btn" autofocus>Закрыть</button></form>
+  <div class="lesson-list">
+    ${lessons.map(lesson=>`<article><h3>${esc(lesson.title)}</h3><p>${esc(lesson.description)}</p><a class="btn" href="./#/admin?lesson=${lesson.id}">Ссылка на урок</a><div class="lesson-player" data-lesson="${lesson.id}"></div></article>`).join('')}
+  </div>`;
+  panel.showModal();
+  const available=await api('lessons/index.json').catch(()=>[]);
+  for (const player of panel.querySelectorAll('.lesson-player')) {
+    const id=player.dataset.lesson;
+    if (!available.includes(id)) {
+      player.innerHTML='<p class="muted">Видео пока недоступно. Текстовая справка открывается кнопкой «Как пользоваться».</p>';
+      continue;
+    }
+    const label=lessons.find(lesson=>lesson.id===id).title;
+    player.innerHTML=`<video controls playsinline preload="none" aria-label="${esc(label)}" src="./api/lessons/${id}.mp4"><track kind="captions" src="./api/lessons/${id}.vtt" srclang="ru" label="Русский" default></video>`;
+  }
+  if (selected) panel.querySelector('[data-lesson="'+selected+'"]')?.scrollIntoView({block:'nearest'});
+}
+addEventListener('hashchange',()=>{if(saved&&lessonId())void showLessons(lessonId());});
+
 async function load() { saved=await api('state'); data=structuredClone(saved.data); render(); }
 async function save() {
   const errors=validate(data);
@@ -204,6 +232,7 @@ root.addEventListener('click',async e=>{
   if(!button||busy)return;
   const {action,key,mode}=button.dataset, index=Number(button.dataset.index);
   notice=failure='';
+  if(action==='lessons'){await showLessons();return;}
   if(action==='help'){
     const panel=root.querySelector('dialog');
     const [title,...steps]=guide[foundGroup()?.[0]??page]??guide.overview;
@@ -264,5 +293,5 @@ addEventListener('beforeunload',event=>{
 });
 try {
   const session=await api('session');
-  if (session?.authenticated) await load();else gate();
+  if (session?.authenticated) { await load(); if (lessonId()) void showLessons(lessonId()); } else gate();
 } catch(err){gate(err.message);}

@@ -91,3 +91,10 @@ body:has(.sd-admin){margin:0;background:#eef2ee;color:#192c28}
 .sd-admin[data-theme="dark"] .field,.sd-admin[data-theme="dark"] .login label{color:#d8e9df}
 .sd-admin[data-theme="dark"] .btn:not(.primary){background:#30483e;color:#eff9f3;border-color:#688575}
 .sd-admin[data-theme="dark"] .btn.selected{background:#456d5e}
+
+.lesson-list { display:grid; gap:16px; }
+.lesson-list article { min-width:0; }
+.lesson-list h3 { margin:0 0 6px; }
+.lesson-list p { margin:0 0 10px; }
+.lesson-player { margin-top:12px; }
+.lesson-player video { display:block; width:100%; aspect-ratio:16 / 9; background:#102a25; border-radius:12px; }

@@ -1,5 +1,6 @@
 import { projectContent, validate, with48Defaults } from '../model.mjs';
-import { assets, initial } from './bundle.mjs';
+import { assets, initial, lessonAssets } from './bundle.mjs';
+import { lessonMedia } from './lesson-media.mjs';
 
 const headers = {
   'Cache-Control':'private, no-store', 'X-Robots-Tag':'noindex, nofollow', 'X-Content-Type-Options':'nosniff',
@@ -67,6 +68,15 @@ export default {async fetch(req,env){
     // The Work Site has an owner-only access policy. Its dispatcher strips
     // untrusted identity headers and supplies the signed-in visitor ID.
     if(!signedIn)return error('Доступ к редактору требует входа в ChatGPT.',401);
+    if ((get || req.method === 'HEAD') && route.startsWith('api/lessons/')) {
+      const file = route.slice('api/lessons/'.length);
+      if (file === 'index.json') return json(['site','cms'].filter(id=>lessonAssets[id+'.mp4'] && lessonAssets[id+'.vtt']));
+      const match = /^(site|cms)\.(mp4|vtt)$/.exec(file);
+      if (!match || !Object.hasOwn(lessonAssets,file)) return error('Материал не найден.',404);
+      const bytes = Uint8Array.from(atob(lessonAssets[file]),char=>char.charCodeAt(0));
+      return lessonMedia(bytes,match[2],req,headers);
+    }
+
     if(!get&&(req.method!=='POST'||req.headers.get('Origin')!==u.origin))return error('Источник запроса не совпадает с адресом редактора.',403);
     if(!await state(db))await seed(db);
     if(get&&route==='api/state')return json(await status(db,true));

@@ -42,3 +42,43 @@
   object-fit: cover;
   border-radius: 16px;
 }
+
+/* Each visual row shares the height of its longest title and description. */
+.programs-grid > li, .programs-grid .card {
+  min-width: 0;
+}
+.programs-grid .card {
+  overflow-wrap: anywhere;
+  gap: 12px;
+}
+.programs-grid .card .go {
+  margin-top: auto;
+}
+.programs-grid .program-media {
+  min-width: 0;
+}
+.programs-grid .program-media .sd47-visual {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+}
+.programs-grid .program-summary {
+  margin: 0;
+}
+@supports (grid-template-rows: subgrid) {
+  .cards.programs-grid > li, .programs-grid .card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+  .programs-grid .card > .go { margin-top: 0; }
+}
+.cards .card:focus-visible, .card-link:focus-visible {
+  outline: 2px solid var(--focus, #317f6c);
+  outline-offset: -3px;
+}
+#specialist .sd47-visual, #prepodavatel .sd47-visual {
+  max-width: 680px;
+  margin-top: 12px;
+  aspect-ratio: 16 / 10;
+}

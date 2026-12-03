@@ -99,6 +99,11 @@ within('N',source=>{
   source=source.slice(0,g)+person+gallery+source.slice(f);
   source=swap(source,'[`galereya`,`Галерея`],[`specialist`,`Специалист`]','...(sdPerson(t.specialist)?[[`specialist`,`Специалист`]]:[]),[`galereya`,`Галерея`]');
   source=swap(source,'(0,p.jsx)(`p`,{className:`kicker`,children:`Кто проводит процедуры`})','(0,p.jsx)(`h2`,{id:`h-spec`,children:sdCopy("cos","specialist",`Кто проводит процедуры`)})');
+  source=swap(source, '(sdPerson(t.specialist)?(0,p.jsx)(`section`,{className:`band`,id:`specialist`', '((0,p.jsx)(`section`,{className:`band`,id:`specialist`');
+  source=swap(source, 'title:`Специалист`})]})})}):null)', 'title:`Специалист`})]})})}))');
+  source=swap(source, '...(sdPerson(t.specialist)?[[`specialist`,`Специалист`]]:[])', '[`specialist`,sdPerson(t.specialist)?`Специалист`:`Перед записью`]');
+  source=swap(source, 'children:sdCopy("cos","specialist",`Кто проводит процедуры`)', 'children:sdPerson(t.specialist)?sdCopy("cos","specialist",`Кто проводит процедуры`):`Кабинет и консультация`');
+  source=swap(source, '(0,p.jsx)(Ce,{p:t.specialist??{},title:`Специалист`})', 'sdPerson(t.specialist)?(0,p.jsx)(Ce,{p:t.specialist,title:`Специалист`}):(0,p.jsx)(Visual,{slot:t.specialist?.visual,jsx:p.jsx})');
   source=swap(source,'t.specialist?.visible!==!1&&Boolean(t.specialist?.name||t.specialist?.visual)&&','');
   source=swap(source,'(0,p.jsx)(`p`,{children:e.summary})','(0,p.jsx)(`p`,{children:e.description||e.summary})');
   source=swap(source,'topic:r,cta:`Записаться`','topic:r,cta:sdCopy("cos","submit",`Записаться`)');
@@ -113,7 +118,14 @@ within('Te',source=>{
   source=link(source,'edu','Направления','secondary','M(`obuchenie`,`napravleniya`)','secondaryHref');
   source=swap(source,'topic:r,cta:`Оставить заявку`','topic:r,cta:sdCopy("edu","submit",`Оставить заявку`)');
   source=swap(source,'id:`h-faq`,children:`Обучение`','id:`h-faq`,children:sdCopy("edu","faq",`Обучение`)');
-  source=swap(source,'t.teacher?.visible!==!1&&Boolean(t.teacher?.name||t.teacher?.visual)','sdPerson(t.teacher)');
+  source=swap(source,'t.teacher?.visible!==!1&&Boolean(t.teacher?.name||t.teacher?.visual)&&(0,p.jsx)(Ce,{p:t.teacher??{},title:`Преподаватель`})','sdPerson(t.teacher)?(0,p.jsx)(Ce,{p:t.teacher,title:`Преподаватель`}):(0,p.jsx)(Visual,{slot:t.teacher?.visual,jsx:p.jsx})');
+  source=swap(source,'children:`Кто обучает`','children:sdPerson(t.teacher)?`Кто обучает`:`Учебная среда`');
+  source=swap(source,'className:`cards six`','className:`cards six programs-grid`');
+  source=swap(source,'children:n.map((e,t)=>{let n=e.productId?D(e.productId):void 0;return','children:n.map((e,t)=>{return');
+  source=swap(source,'!e.visual&&n&&(0,p.jsx)(`span`,{className:`card-thumb`,children:(0,p.jsx)(`img`,{src:n.photo,alt:n.title,loading:`lazy`})}),','');
+  source=swap(source,'(0,p.jsx)(Visual,{slot:e.visual,jsx:p.jsx})','(0,p.jsx)(`div`,{className:`program-media`,children:(0,p.jsx)(Visual,{slot:e.visual,jsx:p.jsx})})');
+  source=swap(source,'(0,p.jsxs)(`p`,{children:[e.summary,e.format&&` · `+e.format,e.schedule&&` · `+e.schedule,e.duration&&` · `+e.duration,e.price&&` · `+e.price]})','(0,p.jsx)(`p`,{className:`program-summary`,children:[e.summary,e.status===`подтверждено`&&e.format].filter(Boolean).join(` · `)})');
+
   return texts(source,'edu',[['Обучение работе на косметологическом оборудовании','h1'],['Чему можно научиться','programs'],['Онлайн и офлайн · теория и практика','formats'],['Документ об обучении','certificate'],['Оставить заявку','book']]);
 });
 within('Ee',source=>{

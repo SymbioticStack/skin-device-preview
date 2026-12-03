@@ -64,3 +64,20 @@ test('cosmetology gallery replaces old product references with thematic media an
   upgraded.cosmetology.galleryMedia=[];
   assert.deepEqual(projectContent(upgraded).cosmetology.galleryMedia,[]);
 });
+
+test('short course summaries migrate old defaults and profiles preserve authored choices', () => {
+  const d=structuredClone(seed);
+  delete d.presentation48;
+  const [first,second]=d.education.directions;
+  first.summary='Профессиональное обучение по направлению «'+first.title+'». Программа, продолжительность и стоимость сообщаются при записи.';
+  second.summary='Текст редактора';
+  d.cosmetology.specialist.visual.design='';
+  d.cosmetology.specialist.visual.active='archive';
+  d.cosmetology.specialist.visual.hidden=true;
+  const p=projectContent(d);
+  assert.match(p.education.directions[0].summary,/^Для специалистов/);
+  assert.equal(p.education.directions[1].summary,'Текст редактора');
+  assert.equal(p.cosmetology.specialist.visual.active,'archive');
+  assert.equal(p.cosmetology.specialist.visual.hidden,true);
+  assert.equal(p.education.teacher.visual.url,'./assets/theme-practice.webp');
+});
