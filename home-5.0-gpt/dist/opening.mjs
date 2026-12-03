@@ -1,29 +1,33 @@
-export function layerOffsets(scroll,compact) {
-  const offset=Math.max(0,scroll);
-  const phase=Math.min(1,offset/(compact?118:190));
-  const eased=phase*(2-phase);
-  return {
-    curtain:eased*(compact?40:76),
-    portrait:eased*(compact?24:48),
-    equipment:-eased*(compact?47:72),
-  };
-}
-
 export function mountOpening(opening) {
+  const header=document.querySelector('.top');
+  const hero=opening.querySelector('.hero');
+  const equipment=opening.querySelector('.equipment');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const compact=matchMedia('(max-width: 700px)');
-  const zero={curtain:0,portrait:0,equipment:0};
-  let frame=0;
+  let frame=0, headerHeight=0;
+
   function paint() {
     frame=0;
-    const offsets=reduce.matches?zero:layerOffsets(window.scrollY,compact.matches);
-    for(const [layer,value] of Object.entries(offsets)){
-      opening.style.setProperty('--'+layer+'-shift',value.toFixed(2)+'px');
-    }
+    const passed=headerHeight-equipment.getBoundingClientRect().top;
+    const covered=!reduce.matches&&passed>=0;
+    const drop=covered?Math.min(1,passed/52)*12:0;
+    header.style.setProperty('--menu-drop',drop.toFixed(2)+'px');
+    // Keep an active keyboard target intact when the visitor scrolls past it.
+    hero.inert=covered&&!hero.contains(document.activeElement);
   }
-  function queue(){if(!frame)frame=requestAnimationFrame(paint);}
+  function queue() {
+    if(!frame)frame=requestAnimationFrame(paint);
+  }
+  function measure() {
+    headerHeight=header.offsetHeight;
+    document.documentElement.style.setProperty('--header-height',headerHeight+'px');
+    opening.style.setProperty('--hero-height',hero.offsetHeight+'px');
+    queue();
+  }
+  const sizes=new ResizeObserver(measure);
+  sizes.observe(header);
+  sizes.observe(hero);
   window.addEventListener('scroll',queue,{passive:true});
-  compact.addEventListener('change',queue);
+  hero.addEventListener('focusout',queue);
   reduce.addEventListener('change',queue);
-  paint();
+  measure();
 }

@@ -44,17 +44,17 @@ h2 {font-size:clamp(25px,3.4vw,38px);line-height:1.12;letter-spacing:-.025em;fon
 .header-cta {min-height:36px;font-size:12px}
 .opening {position:relative;isolation:isolate}
 .hero {position:relative;display:grid;align-items:center;isolation:isolate;min-height:clamp(250px,36svh,352px);background:#eee5d7}
-.hero-curtain {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 65%,#f8f2e7,#e9e0d1);transform:translateY(var(--curtain-shift,0px))}
+.hero-curtain {position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 42% 65%,#f8f2e7,#e9e0d1)}
 .hero-curtain::after {content:"";position:absolute;inset:auto 0 -18px;height:20px;background:linear-gradient(#ede5d7,transparent)}
 .hero-copy {padding-block:18px 22px;position:relative;z-index:2;pointer-events:none}
 .hero-copy>* {max-width:min(48%,570px);pointer-events:auto}
 .hero-copy h1 {max-width:min(49%,598px)}
 .hero-copy p {margin-top:12px;color:#303c34;max-width:min(46%,485px)}
 .actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:17px}
-.hero-photo {position:absolute;right:0;top:0;bottom:0;width:54%;overflow:hidden;clip-path:ellipse(100% 120% at 100% 50%);background:#cab9a1;transform:translateY(var(--portrait-shift,0px))}
+.hero-photo {position:absolute;right:0;top:0;bottom:0;width:54%;overflow:hidden;clip-path:ellipse(100% 120% at 100% 50%);background:#cab9a1}
 .hero-photo img {max-width:none;position:absolute;left:-88.9%;top:calc(-4.99vw - 3px);width:188.9%;height:auto}
 .hero-photo figcaption,.about-photo span {position:absolute;right:12px;bottom:9px;padding:2px 6px;border-radius:4px;background:#1a3028d9;color:white;font-size:10px}
-.equipment {position:relative;z-index:3;isolation:isolate;padding:12px 0 10px;background:radial-gradient(ellipse at 50% 70%,#ebe8df 10%,#f7f2e9 73%);transform:translateY(var(--equipment-shift,0px));box-shadow:0 -8px 20px #33463a12}
+.equipment {position:relative;z-index:3;isolation:isolate;padding:12px 0 10px;background:radial-gradient(ellipse at 50% 70%,#ebe8df 10%,#f7f2e9 73%);;box-shadow:0 -8px 20px #33463a12}
 .section-top {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 24px;align-items:center}
 .section-top h2,.section-top p {grid-column:1}
 .section-top p {max-width:570px;color:var(--muted);font-size:13px}
@@ -182,6 +182,21 @@ footer {background:var(--deep);color:#f5ede1;font-size:13px}
   .hero-copy p {max-width:55%}
   .hero-photo {position:absolute;width:37%;height:100%}
   .hero-photo img {top:calc(-3.42vw - 5px)}
+}
+/* The equipment scrolls in the document over the pinned hero. */
+@media (prefers-reduced-motion:no-preference) {
+  .top {position:sticky;top:0;transform:translateY(var(--menu-drop,0px))}
+  .top::before {content:"";position:absolute;inset:auto 0 100%;height:var(--menu-drop,0px);background:inherit;pointer-events:none}
+  .hero {position:sticky;top:var(--header-height,61px)}
+  .equipment {min-block-size:var(--hero-height,0px)}
+  #main {scroll-margin-top:var(--header-height,61px)}
+}
+@media (min-width:701px) {
+  .opening .orbit {width:100%}
+  .orbit::before {background:linear-gradient(90deg,#dfe3d8,transparent 11% 89%,#dfe3d8)}
+  .orbit::after,.plinth {display:none}
+  .orbit .stage {perspective:none}
+  .tile {top:50%;translate:-50% -50%}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}

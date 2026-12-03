@@ -23,10 +23,11 @@ export function mountOrbit(root,products,link) {
   const status=controls.querySelector('[data-status]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const mouse=matchMedia('(hover: hover) and (pointer: fine)');
+  const mobileLayout=matchMedia('(max-width: 700px)');
   const cruise=.20;
   let position=0,velocity=cruise,target=null,hover=null,focus=null,pointer=null;
   let manuallyPaused=false,visible=true,lastFrame=0,suppressUntil=0,previousIndex=-1;
-  let step=207,radius=670,edge=3.25,fade=.8;
+  let step=207,radius=670,halfWidth=0,cardWidth=0,compact=mobileLayout.matches;
   function setHover(card) {
     if(pointer||performance.now()<suppressUntil) return;
     const index=card?Number(card.dataset.index):null;
@@ -60,13 +61,23 @@ export function mountOrbit(root,products,link) {
       const offset=wrap(i-position,tiles.length);
       const active=hover===i&&!pointer;
       tile.lift=reduced.matches?0:approach(tile.lift,active?25:0,dt,.105);
-      const {x,z,degrees,tilt,bank}=pose(offset,step,radius);
-      const progress=Math.max(0,Math.min(1,(edge-Math.abs(offset))/fade));
-      const opacity=progress*progress*(3-2*progress);
-      const shown=opacity>.1 && Math.abs(offset)<edge-.1;
-      tile.holder.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${degrees.toFixed(2)}deg) rotateX(${tilt.toFixed(2)}deg) rotateZ(${bank.toFixed(2)}deg)`;
-      tile.face.style.transform=`translateZ(${tile.lift.toFixed(2)}px)`;
-      tile.face.style.opacity=opacity.toFixed(3);
+      const activeLift=tile.lift.toFixed(2);
+      let shown;
+      if(compact){
+        const {x,z,degrees,tilt,bank}=pose(offset,step,radius);
+        const progress=Math.max(0,Math.min(1,(1.78-Math.abs(offset))/.76));
+        const opacity=progress*progress*(3-2*progress);
+        shown=opacity>.1&&Math.abs(offset)<1.68;
+        tile.holder.style.transform=`translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${degrees.toFixed(2)}deg) rotateX(${tilt.toFixed(2)}deg) rotateZ(${bank.toFixed(2)}deg)`;
+        tile.face.style.transform=`translateZ(${activeLift}px)`;
+        tile.face.style.opacity=opacity.toFixed(3);
+      }else{
+        const x=offset*step;
+        shown=Math.abs(x)<halfWidth+cardWidth/2-12;
+        tile.holder.style.transform=`translateX(${x.toFixed(2)}px)`;
+        tile.face.style.transform=`translateY(${(-tile.lift*.24).toFixed(2)}px) scale(${(1+tile.lift*.0012).toFixed(3)})`;
+        tile.face.style.opacity='1';
+      }
       tile.holder.toggleAttribute('data-active',active);
       if(focus!==i){tile.holder.setAttribute('aria-hidden',String(!shown));tile.a.tabIndex=shown?0:-1;}
     }
@@ -79,14 +90,14 @@ export function mountOrbit(root,products,link) {
   }
   function resize(){
     const width=root.clientWidth, height=root.clientHeight;
-    const compact=matchMedia('(max-width: 700px)').matches;
-    const card=compact?Math.min(176,width*.49,height*.74):Math.min(222,width*.265,height*.75);
-    step=card*(compact?1.13:1.04);
-    radius=step*(compact?2.54:3.10);
-    edge=compact?1.78:width<830?2.62:3.30;
-    fade=compact?.76:.85;
+    compact=mobileLayout.matches;
+    const card=compact?Math.min(176,width*.49,height*.74):Math.min(244,width*.225,height*.73);
+    cardWidth=card;
+    halfWidth=width/2;
+    step=compact?card*1.13:Math.max(card+Math.min(23,width*.019),width/(tiles.length-2));
+    radius=step*2.54;
     root.style.setProperty('--tile',card+'px');
-    root.style.setProperty('--perspective',radius*(compact?1.24:1.49)+'px');
+    root.style.setProperty('--perspective',radius*1.24+'px');
     paint();
   }
   function syncPause(){
@@ -152,6 +163,7 @@ export function mountOrbit(root,products,link) {
     if(e.detail&&performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   reduced.addEventListener('change',()=>{position=Math.round(position);target=null;syncPause();paint();});
+  mobileLayout.addEventListener('change',resize);
   new ResizeObserver(resize).observe(root);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;}).observe(root);
   function frame(now) {
